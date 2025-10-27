@@ -1,10 +1,13 @@
+'use client';
+
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Search, Building, Library, FlaskConical, Monitor, Utensils } from "lucide-react";
+import { useState, useMemo } from "react";
 
-const resources = [
+const allResources = [
   { name: "Main Library", type: "Library", icon: Library, occupancy: 78, status: "Busy" },
   { name: "Science Building - Comp Lab 1", type: "Computer Lab", icon: Monitor, occupancy: 92, status: "Almost Full" },
   { name: "Student Union", type: "Student Center", icon: Building, occupancy: 45, status: "Moderate" },
@@ -26,6 +29,15 @@ const getStatusColor = (status: string) => {
 }
 
 export default function ResourcesPage() {
+    const [searchTerm, setSearchTerm] = useState('');
+    const filteredResources = useMemo(() => {
+        if (!searchTerm) return allResources;
+        return allResources.filter(resource =>
+            resource.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            resource.type.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }, [searchTerm]);
+
     return (
         <div className="space-y-8">
             <div>
@@ -37,11 +49,16 @@ export default function ResourcesPage() {
 
             <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input placeholder="Search for a resource (e.g., 'Computer Lab')" className="pl-10 text-lg py-6" />
+                <Input 
+                    placeholder="Search for a resource (e.g., 'Computer Lab')" 
+                    className="pl-10 text-lg py-6"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)} 
+                />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {resources.map((resource) => (
+                {filteredResources.map((resource) => (
                     <Card key={resource.name} className="flex flex-col">
                         <CardHeader>
                             <div className="flex justify-between items-start">

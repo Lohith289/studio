@@ -1,10 +1,14 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/hooks/use-toast";
 import { Bell, MessageCircle, Users } from "lucide-react";
+import { useState } from "react";
 
 const announcements = [
     { title: "Campus-wide WiFi Upgrade", date: "2024-10-26", sender: "IT Services", content: "We are pleased to announce a campus-wide WiFi upgrade starting next week..." },
@@ -18,6 +22,14 @@ const messages = [
 ];
 
 export default function CommunicationPage() {
+    const { toast } = useToast();
+    const handleCreateGroup = () => {
+        toast({
+            title: "Feature not available",
+            description: "Creating new groups is coming soon!",
+        });
+    }
+
     return (
         <div className="space-y-8">
             <div>
@@ -97,7 +109,7 @@ export default function CommunicationPage() {
                             <Users className="h-16 w-16 text-muted-foreground mb-4"/>
                             <h3 className="text-xl font-semibold">No Groups Yet</h3>
                             <p className="text-muted-foreground">Create or join a group to collaborate on projects.</p>
-                            <Button className="mt-4">Create New Group</Button>
+                            <Button className="mt-4" onClick={handleCreateGroup}>Create New Group</Button>
                         </CardContent>
                     </Card>
                 </TabsContent>

@@ -1,3 +1,5 @@
+'use client';
+
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,7 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 import { AlertTriangle, Send } from "lucide-react";
+import { useState } from "react";
 
 const alerts = [
     { title: "Tornado Warning Issued for County", description: "Seek shelter immediately in the lowest level of a sturdy building. Avoid windows.", time: "15 minutes ago" },
@@ -14,6 +18,35 @@ const alerts = [
 ]
 
 export default function SafetyPage() {
+    const [concernType, setConcernType] = useState('');
+    const [location, setLocation] = useState('');
+    const [description, setDescription] = useState('');
+    const [submitting, setSubmitting] = useState(false);
+    const { toast } = useToast();
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!concernType || !location || !description) {
+            toast({
+                variant: 'destructive',
+                title: 'Incomplete Report',
+                description: 'Please fill out all fields before submitting.',
+            });
+            return;
+        }
+        setSubmitting(true);
+        setTimeout(() => { // Simulate network request
+            toast({
+                title: 'Report Submitted',
+                description: 'Thank you for helping keep our campus safe.',
+            });
+            setConcernType('');
+            setLocation('');
+            setDescription('');
+            setSubmitting(false);
+        }, 1000);
+    }
+
     return (
         <div className="space-y-8">
             <div>
@@ -40,41 +73,43 @@ export default function SafetyPage() {
 
                 <div>
                     <Card>
-                        <CardHeader>
-                            <CardTitle>Report a Concern</CardTitle>
-                            <CardDescription>
-                                See something, say something. Your reports help keep our campus safe.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="concern-type">Type of Concern</Label>
-                                <Select>
-                                    <SelectTrigger id="concern-type">
-                                        <SelectValue placeholder="Select a category" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="safety-hazard">Safety Hazard</SelectItem>
-                                        <SelectItem value="suspicious-activity">Suspicious Activity</SelectItem>
-                                        <SelectItem value="maintenance">Maintenance Issue</SelectItem>
-                                        <SelectItem value="other">Other</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="location">Location</Label>
-                                <Input id="location" placeholder="e.g., Near the west entrance of the library" />
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="description">Description</Label>
-                                <Textarea id="description" placeholder="Provide a brief description of the issue." />
-                            </div>
-                        </CardContent>
-                        <CardFooter>
-                            <Button className="w-full">
-                                <Send className="mr-2 h-4 w-4" /> Submit Report
-                            </Button>
-                        </CardFooter>
+                        <form onSubmit={handleSubmit}>
+                            <CardHeader>
+                                <CardTitle>Report a Concern</CardTitle>
+                                <CardDescription>
+                                    See something, say something. Your reports help keep our campus safe.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="concern-type">Type of Concern</Label>
+                                    <Select value={concernType} onValueChange={setConcernType}>
+                                        <SelectTrigger id="concern-type">
+                                            <SelectValue placeholder="Select a category" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="safety-hazard">Safety Hazard</SelectItem>
+                                            <SelectItem value="suspicious-activity">Suspicious Activity</SelectItem>
+                                            <SelectItem value="maintenance">Maintenance Issue</SelectItem>
+                                            <SelectItem value="other">Other</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="location">Location</Label>
+                                    <Input id="location" placeholder="e.g., Near the west entrance of the library" value={location} onChange={(e) => setLocation(e.target.value)} />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="description">Description</Label>
+                                    <Textarea id="description" placeholder="Provide a brief description of the issue." value={description} onChange={(e) => setDescription(e.target.value)} />
+                                </div>
+                            </CardContent>
+                            <CardFooter>
+                                <Button type="submit" className="w-full" disabled={submitting}>
+                                    <Send className="mr-2 h-4 w-4" /> {submitting ? 'Submitting...' : 'Submit Report'}
+                                </Button>
+                            </CardFooter>
+                        </form>
                     </Card>
                 </div>
             </div>
