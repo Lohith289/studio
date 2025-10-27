@@ -10,9 +10,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Map, Pin } from 'lucide-react';
+import { Map, Pin, LocateFixed } from 'lucide-react';
 import { StartingLocations } from './components/starting-locations';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
@@ -20,52 +20,48 @@ export default function NavigationPage() {
   const [startPoint, setStartPoint] = useState('');
   const [destination, setDestination] = useState('');
   const { toast } = useToast();
-  const [hasCameraPermission, setHasCameraPermission] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [location, setLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
+  const [locationError, setLocationError] = useState<string | null>(null);
 
   useEffect(() => {
-    const getCameraPermission = async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        toast({
-          variant: 'destructive',
-          title: 'Media Devices Not Supported',
-          description:
-            'Your browser does not support the necessary features for live location.',
-        });
-        setHasCameraPermission(false);
-        return;
-      }
+    if (!navigator.geolocation) {
+      setLocationError('Geolocation is not supported by your browser.');
+      toast({
+        variant: 'destructive',
+        title: 'Geolocation Not Supported',
+        description: 'Your browser does not support geolocation.',
+      });
+      return;
+    }
 
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-        });
-        setHasCameraPermission(true);
-
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      } catch (error) {
-        console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-        toast({
-          variant: 'destructive',
-          title: 'Camera Access Denied',
-          description:
-            'Please enable camera permissions in your browser settings to use this feature.',
-        });
-      }
+    const success = (position: GeolocationPosition) => {
+      setLocation({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      });
+      setLocationError(null);
     };
 
-    getCameraPermission();
+    const error = () => {
+      setLocationError('Unable to retrieve your location.');
+      toast({
+        variant: 'destructive',
+        title: 'Location Access Denied',
+        description:
+          'Please enable location permissions in your browser settings to use this feature.',
+      });
+    };
+
+    navigator.geolocation.getCurrentPosition(success, error);
     
-    // Cleanup function to stop the video stream when the component unmounts
-    return () => {
-        if (videoRef.current && videoRef.current.srcObject) {
-            const stream = videoRef.current.srcObject as MediaStream;
-            stream.getTracks().forEach(track => track.stop());
-        }
-    };
+    // Watch for location changes
+    const watcher = navigator.geolocation.watchPosition(success, error);
+
+    // Cleanup watcher on component unmount
+    return () => navigator.geolocation.clearWatch(watcher);
 
   }, [toast]);
 
@@ -139,23 +135,31 @@ export default function NavigationPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="relative aspect-[4/3] w-full rounded-lg border bg-muted flex items-center justify-center">
-                <video
-                  ref={videoRef}
-                  className="w-full h-full object-cover rounded-md"
-                  autoPlay
-                  muted
-                  playsInline
-                />
-                {!hasCameraPermission && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
+              <div className="relative aspect-[4/3] w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center">
+                {locationError ? (
                     <Alert variant="destructive">
-                      <AlertTitle>Camera Access Required</AlertTitle>
+                      <AlertTitle>Location Error</AlertTitle>
                       <AlertDescription>
-                        Please allow camera access in your browser settings to
-                        use the live location feature.
+                        {locationError} Please check your browser settings.
                       </AlertDescription>
                     </Alert>
+                ) : location ? (
+                  <div className="space-y-4">
+                    <LocateFixed className="h-16 w-16 text-primary" />
+                    <h3 className="text-2xl font-semibold">Location Found</h3>
+                    <div className="text-muted-foreground grid grid-cols-2 gap-x-4 gap-y-2 text-left">
+                        <span className="font-medium">Latitude:</span>
+                        <code className="text-base">{location.latitude.toFixed(6)}</code>
+                        <span className="font-medium">Longitude:</span>
+                        <code className="text-base">{location.longitude.toFixed(6)}</code>
+                    </div>
+                    <p className="text-xs text-muted-foreground pt-4">This is a placeholder for a map view. Your location is being updated in real-time.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <LocateFixed className="h-12 w-12 text-muted-foreground animate-pulse" />
+                    <p className="text-muted-foreground">Getting your location...</p>
+                    <p className="text-xs text-muted-foreground">Please allow location access.</p>
                   </div>
                 )}
               </div>
