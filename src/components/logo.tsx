@@ -1,3 +1,4 @@
+
 import type { SVGProps } from 'react';
 
 export function Logo(props: SVGProps<SVGSVGElement>) {
@@ -11,16 +12,18 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         {...props}
     >
         <path 
-            d="M16 4C10.48 4 6 8.48 6 14C6 21.5 16 28 16 28C16 28 26 21.5 26 14C26 8.48 21.52 4 16 4Z" 
+            d="M8 8C8 4 12 4 16 4C20 4 24 4 24 8V16C24 24 16 28 16 28C16 28 8 24 8 16V8Z" 
             className="stroke-primary" 
-            strokeWidth="2" 
+            strokeWidth="2.5" 
             strokeLinecap="round" 
             strokeLinejoin="round"
         />
         <path 
-            d="M12 14C12 11.7909 13.7909 10 16 10C18.2091 10 20 11.7909 20 14V18H12V14Z"
+            d="M16 19C18.2091 19 20 17.2091 20 15C20 12.7909 18.2091 11 16 11C13.7909 11 12 12.7909 12 15C12 17.2091 13.7909 19 16 19Z"
             className="stroke-primary" 
-            strokeWidth="2"
+            strokeWidth="2.5" 
+            strokeLinecap="round" 
+            strokeLinejoin="round"
         />
     </svg>
   );
