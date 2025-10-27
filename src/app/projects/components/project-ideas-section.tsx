@@ -138,7 +138,6 @@ export function ProjectIdeasSection() {
                                 <Button variant="outline">View Details</Button>
                             </CardFooter>
                         </Card>
-                    </Card>
                     ))
                 )}
             </div>
