@@ -11,6 +11,10 @@ import { useSearch } from "@/context/SearchProvider";
 import { Bell, MessageCircle, Send, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ProjectIdea } from "@/lib/project-data";
+import { sampleIdeas } from "@/lib/project-data";
+import Link from "next/link";
+
 
 const announcements = [
     { title: "Campus-wide WiFi Upgrade", date: "2024-10-26", sender: "IT Services", content: "We are pleased to announce a campus-wide WiFi upgrade starting next week..." },
@@ -74,6 +78,7 @@ export default function CommunicationPage() {
     const [selectedChat, setSelectedChat] = useState<Message | null>(null);
     const [newMessage, setNewMessage] = useState('');
     const chatContainerRef = useRef<HTMLDivElement>(null);
+    const [projectGroups] = useState<ProjectIdea[]>(sampleIdeas);
 
     useEffect(() => {
       if (chatContainerRef.current) {
@@ -81,9 +86,6 @@ export default function CommunicationPage() {
       }
     }, [selectedChat?.chatHistory]);
 
-    const handleCreateGroup = () => {
-        router.push('/projects');
-    }
 
     const filteredMessages = useMemo(() => {
         if (!searchQuery) return messages;
@@ -236,16 +238,44 @@ export default function CommunicationPage() {
                 <TabsContent value="groups" className="mt-6">
                      <Card>
                         <CardHeader>
-                            <CardTitle>Collaboration Groups</CardTitle>
+                            <CardTitle>Project Groups</CardTitle>
                             <CardDescription>
-                                Find project groups or create your own to collaborate with others.
+                                Your project group chats. Click to view the project.
                             </CardDescription>
                         </CardHeader>
-                        <CardContent className="flex flex-col items-center justify-center text-center py-16">
-                            <Users className="h-16 w-16 text-muted-foreground mb-4"/>
-                            <h3 className="text-xl font-semibold">Join or Create a Group</h3>
-                            <p className="text-muted-foreground">Collaborate on projects by heading to the Projects page.</p>
-                            <Button className="mt-4" onClick={handleCreateGroup}>Go to Projects</Button>
+                        <CardContent className="space-y-2">
+                            {projectGroups.map(group => (
+                                 <Link href="/projects" key={group.id} className="block">
+                                    <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted cursor-pointer transition-colors">
+                                        <Avatar>
+                                            <AvatarImage src={`https://picsum.photos/seed/proj${group.id}/40/40`} data-ai-hint="project logo" />
+                                            <AvatarFallback>{group.title.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <div className="flex-1">
+                                            <p className="font-semibold">{group.title}</p>
+                                            <p className="text-sm text-muted-foreground">
+                                                {group.members.length} member{group.members.length === 1 ? '' : 's'}
+                                            </p>
+                                        </div>
+                                        <div className="flex -space-x-2 overflow-hidden">
+                                            {group.members.slice(0, 3).map(member => (
+                                                <Avatar key={member.id} className="h-6 w-6 border-2 border-background">
+                                                    <AvatarImage src={member.avatar} data-ai-hint="person avatar" />
+                                                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
+                                                </Avatar>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                             {projectGroups.length === 0 && (
+                                <div className="text-center text-muted-foreground py-8">
+                                    <p>You haven't joined any project groups yet.</p>
+                                    <Button variant="link" className="mt-2" onClick={() => router.push('/projects')}>
+                                        Explore projects
+                                    </Button>
+                                </div>
+                            )}
                         </CardContent>
                     </Card>
                 </TabsContent>

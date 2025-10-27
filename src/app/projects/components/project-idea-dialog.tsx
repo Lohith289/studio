@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -6,13 +7,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useEffect, useState } from "react";
-import type { ProjectIdea } from "./project-ideas-section";
 import { useToast } from "@/hooks/use-toast";
+import type { ProjectIdea } from "@/lib/project-data";
 
 type ProjectIdeaDialogProps = {
     isOpen: boolean;
     onOpenChange: (isOpen: boolean) => void;
-    onSave: (idea: Omit<ProjectIdea, 'id' | 'ownerId' | 'members'>) => void;
+    onSave: (idea: Omit<ProjectIdea, 'id' | 'ownerId' | 'members' | 'chat'>) => void;
     projectIdea: ProjectIdea | null;
 }
 
