@@ -200,7 +200,7 @@ export default function NavigationPage() {
                 ) : location ? (
                   <>
                     <Image
-                      src="https://picsum.photos/seed/campusmap/1200/675"
+                      src="https://images.unsplash.com/photo-1593642702821-c84b36d9d15c?w=1200&h=675&fit=crop"
                       alt="A visual representation of the campus map"
                       fill
                       className="object-cover"
