@@ -25,6 +25,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Upload, Package, PackageCheck } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
+import { Phone } from 'lucide-react';
 
 type LostAndFoundItem = {
   id: number;
@@ -32,6 +33,7 @@ type LostAndFoundItem = {
   description: string;
   location: string;
   status: 'Lost' | 'Found';
+  contactPhone: string;
   image: string | null;
   reportedAt: Date;
 };
@@ -43,6 +45,7 @@ const initialItems: LostAndFoundItem[] = [
     description: 'A standard blue plastic water bottle, half full.',
     location: 'Main Library, 2nd floor',
     status: 'Found',
+    contactPhone: '555-0101',
     image: 'https://picsum.photos/seed/item1/300/200',
     reportedAt: new Date(Date.now() - 1 * 60 * 60 * 1000),
   },
@@ -52,6 +55,7 @@ const initialItems: LostAndFoundItem[] = [
     description: 'Has a coffee stain on the front cover.',
     location: 'Science Building, Room 101',
     status: 'Lost',
+    contactPhone: '555-0102',
     image: 'https://picsum.photos/seed/item2/300/200',
     reportedAt: new Date(Date.now() - 3 * 60 * 60 * 1000),
   },
@@ -61,6 +65,7 @@ const initialItems: LostAndFoundItem[] = [
     description: 'Car key and two house keys on a university keychain.',
     location: 'Student Union Parking Lot',
     status: 'Found',
+    contactPhone: '555-0103',
     image: 'https://picsum.photos/seed/item3/300/200',
     reportedAt: new Date(Date.now() - 24 * 60 * 60 * 1000),
   },
@@ -72,6 +77,7 @@ export default function LostAndFoundPage() {
   const [itemName, setItemName] = useState('');
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
   const [status, setStatus] = useState<'Lost' | 'Found'>('Lost');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -87,13 +93,27 @@ export default function LostAndFoundPage() {
     }
   };
 
+  const handleStatusChange = (itemId: number) => {
+    setItems(items.map(item => {
+      if (item.id === itemId) {
+        const newStatus = item.status === 'Lost' ? 'Found' : 'Lost';
+        toast({
+          title: 'Status Updated',
+          description: `"${item.name}" has been marked as ${newStatus}.`
+        });
+        return { ...item, status: newStatus };
+      }
+      return item;
+    }));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!itemName || !description || !location) {
+    if (!itemName || !description || !location || !contactPhone) {
       toast({
         variant: 'destructive',
         title: 'Missing Information',
-        description: 'Please fill out all required fields.',
+        description: 'Please fill out all required fields, including contact phone.',
       });
       return;
     }
@@ -107,6 +127,7 @@ export default function LostAndFoundPage() {
         description,
         location,
         status,
+        contactPhone,
         image: imagePreview,
         reportedAt: new Date(),
       };
@@ -116,6 +137,7 @@ export default function LostAndFoundPage() {
       setItemName('');
       setDescription('');
       setLocation('');
+      setContactPhone('');
       setStatus('Lost');
       setImagePreview(null);
       setSubmitting(false);
@@ -157,8 +179,8 @@ export default function LostAndFoundPage() {
                       <SelectValue placeholder="Select status" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Lost">Lost</SelectItem>
-                      <SelectItem value="Found">Found</SelectItem>
+                      <SelectItem value="Lost">I Lost Something</SelectItem>
+                      <SelectItem value="Found">I Found Something</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -189,12 +211,22 @@ export default function LostAndFoundPage() {
                     placeholder="e.g., Campus Library, 3rd Floor"
                   />
                 </div>
+                 <div className="space-y-2">
+                  <Label htmlFor="contactPhone">Contact Phone Number</Label>
+                  <Input
+                    id="contactPhone"
+                    type="tel"
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value)}
+                    placeholder="e.g., 555-123-4567"
+                  />
+                </div>
                 <div className="space-y-2">
                   <Label htmlFor="image">Image (Optional)</Label>
                    <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="text-sm file:text-foreground"/>
                    {imagePreview && (
                        <div className="mt-2 relative aspect-video w-full rounded-md overflow-hidden border">
-                           <Image src={imagePreview} alt="Preview of uploaded item" layout="fill" objectFit="cover" />
+                           <Image src={imagePreview} alt="Preview of uploaded item" fill objectFit="cover" />
                        </div>
                    )}
                 </div>
@@ -212,14 +244,14 @@ export default function LostAndFoundPage() {
             <h2 className="text-2xl font-semibold font-headline mb-4">Recently Reported Items</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {items.map((item) => (
-              <Card key={item.id}>
+              <Card key={item.id} className="flex flex-col">
                 <CardHeader className="p-0">
                   <div className="relative aspect-video w-full overflow-hidden rounded-t-lg">
                     {item.image ? (
                         <Image
                             src={item.image}
                             alt={item.name}
-                            layout="fill"
+                            fill
                             objectFit="cover"
                             data-ai-hint="lost item"
                         />
@@ -230,22 +262,32 @@ export default function LostAndFoundPage() {
                     )}
                   </div>
                 </CardHeader>
-                <CardContent className="p-4">
-                  <CardTitle className="text-lg mb-2 flex items-center justify-between">
-                    {item.name}
+                <CardContent className="p-4 flex-grow">
+                  <div className="flex items-center justify-between mb-2">
+                    <CardTitle className="text-lg">
+                      {item.name}
+                    </CardTitle>
                     <Badge variant={item.status === 'Found' ? 'default' : 'destructive'} className="text-xs">
                         {item.status === 'Found' ? <PackageCheck className="mr-1 h-3 w-3" /> : <Package className="mr-1 h-3 w-3" />}
                         {item.status}
                     </Badge>
-                  </CardTitle>
+                  </div>
                   <CardDescription className="text-sm line-clamp-2">{item.description}</CardDescription>
                   <p className="text-xs text-muted-foreground mt-2">
                     <span className="font-semibold">Location:</span> {item.location}
                   </p>
+                  <p className="text-xs text-muted-foreground mt-1 flex items-center">
+                    <Phone className="mr-1.5 h-3 w-3" />
+                    <span className="font-semibold">Contact:</span>&nbsp;{item.contactPhone}
+                  </p>
                 </CardContent>
                  <CardFooter className="flex justify-between items-center text-xs text-muted-foreground p-4 pt-0">
-                    <span>{item.reportedAt.toLocaleDateString()}</span>
-                    <Button variant="link" className="p-0 h-auto">View Details</Button>
+                    <p className="flex-shrink-0">
+                      Reported: {item.reportedAt.toLocaleDateString()}
+                    </p>
+                    <Button variant="outline" size="sm" onClick={() => handleStatusChange(item.id)}>
+                      {item.status === 'Lost' ? 'Mark as Found' : 'Mark as Lost'}
+                    </Button>
                 </CardFooter>
               </Card>
             ))}
@@ -262,5 +304,6 @@ export default function LostAndFoundPage() {
     </div>
   );
 }
+    
 
     
