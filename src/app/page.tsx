@@ -26,13 +26,6 @@ const quickLinks = [
     href: "/resources",
     image: PlaceHolderImages.find(img => img.id === 'dashboard-resources'),
   },
-  {
-    title: "Safety Alerts",
-    description: "Stay informed about campus safety.",
-    icon: Shield,
-    href: "/safety",
-    image: PlaceHolderImages.find(img => img.id === 'dashboard-events'),
-  },
 ];
 
 const announcements = [
@@ -54,7 +47,7 @@ export default function Dashboard() {
       </section>
 
       <section>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
           {quickLinks.map((item) => (
             <Link href={item.href} key={item.title}>
               <Card className="overflow-hidden h-full flex flex-col group hover:shadow-lg transition-shadow duration-300">
