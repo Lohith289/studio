@@ -131,37 +131,43 @@ export default function NavigationPage() {
           <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Map className="h-5 w-5" /> Live Location
+                <Map className="h-5 w-5" /> Live Map
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="relative aspect-[4/3] w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center">
-                {locationError ? (
-                    <Alert variant="destructive">
-                      <AlertTitle>Location Error</AlertTitle>
-                      <AlertDescription>
-                        {locationError} Please check your browser settings.
-                      </AlertDescription>
-                    </Alert>
-                ) : location ? (
-                  <div className="space-y-4">
-                    <LocateFixed className="h-16 w-16 text-primary" />
-                    <h3 className="text-2xl font-semibold">Location Found</h3>
-                    <div className="text-muted-foreground grid grid-cols-2 gap-x-4 gap-y-2 text-left">
-                        <span className="font-medium">Latitude:</span>
-                        <code className="text-base">{location.latitude.toFixed(6)}</code>
-                        <span className="font-medium">Longitude:</span>
-                        <code className="text-base">{location.longitude.toFixed(6)}</code>
-                    </div>
-                    <p className="text-xs text-muted-foreground pt-4">This is a placeholder for a map view. Your location is being updated in real-time.</p>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <LocateFixed className="h-12 w-12 text-muted-foreground animate-pulse" />
-                    <p className="text-muted-foreground">Getting your location...</p>
-                    <p className="text-xs text-muted-foreground">Please allow location access.</p>
-                  </div>
-                )}
+              <div className="relative aspect-[4/3] w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/mapbg/800/600')"}}>
+                <div className="absolute inset-0 bg-black/50" />
+                <div className="relative z-10">
+                    {locationError ? (
+                        <Alert variant="destructive" className="bg-background/80">
+                          <AlertTitle>Location Error</AlertTitle>
+                          <AlertDescription>
+                            {locationError}
+                          </AlertDescription>
+                        </Alert>
+                    ) : location ? (
+                      <div className="space-y-4 text-white">
+                        <div className="relative flex items-center justify-center">
+                            <div className="absolute h-8 w-8 bg-primary/50 rounded-full animate-ping" />
+                            <LocateFixed className="h-8 w-8 text-primary-foreground" />
+                        </div>
+                        <h3 className="text-2xl font-semibold">Location Found</h3>
+                        <div className="text-lg backdrop-blur-sm bg-black/30 p-4 rounded-lg grid grid-cols-2 gap-x-6 gap-y-2 text-left">
+                            <span className="font-medium">Latitude:</span>
+                            <code className="text-base">{location.latitude.toFixed(6)}</code>
+                            <span className="font-medium">Longitude:</span>
+                            <code className="text-base">{location.longitude.toFixed(6)}</code>
+                        </div>
+                        <p className="text-xs text-white/70 pt-4">Your location is being updated in real-time.</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 text-white">
+                        <LocateFixed className="h-12 w-12 text-muted-foreground animate-pulse" />
+                        <p className="text-white/80">Acquiring your location...</p>
+                        <p className="text-xs text-white/60">Please allow location access.</p>
+                      </div>
+                    )}
+                </div>
               </div>
             </CardContent>
           </Card>
