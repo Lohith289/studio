@@ -9,7 +9,9 @@ export function useIsMobile() {
     const checkSize = () => {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
     }
+    // Set the initial value after mounting on the client
     checkSize();
+    
     window.addEventListener("resize", checkSize)
     return () => window.removeEventListener("resize", checkSize)
   }, [])
