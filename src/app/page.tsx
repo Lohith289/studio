@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bell, Calendar, Navigation } from "lucide-react";
+import { ArrowRight, Bell, Calendar, Navigation, Shield } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from 'next/link';
 
@@ -25,6 +25,13 @@ const quickLinks = [
     icon: Calendar,
     href: "/resources",
     image: PlaceHolderImages.find(img => img.id === 'dashboard-resources'),
+  },
+  {
+    title: "Safety Alerts",
+    description: "Stay informed about campus safety.",
+    icon: Shield,
+    href: "/safety",
+    image: PlaceHolderImages.find(img => img.id === 'dashboard-events'),
   },
 ];
 
@@ -47,7 +54,7 @@ export default function Dashboard() {
       </section>
 
       <section>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {quickLinks.map((item) => (
             <Link href={item.href} key={item.title}>
               <Card className="overflow-hidden h-full flex flex-col group hover:shadow-lg transition-shadow duration-300">
