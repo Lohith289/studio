@@ -3,9 +3,8 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { Search, Building, Library, FlaskConical, Monitor, Utensils, Plus, Pencil, Trash2 } from "lucide-react";
+import { Building, Library, FlaskConical, Monitor, Utensils, Plus, Pencil, Trash2 } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ResourceDialog } from "./components/resource-dialog";
@@ -42,15 +41,6 @@ const getStatusFromOccupancy = (occupancy: number) => {
     return "Almost Full";
 }
 
-const iconMap: { [key: string]: React.ElementType } = {
-    Library: Library,
-    "Computer Lab": Monitor,
-    "Student Center": Building,
-    Lab: FlaskConical,
-    Dining: Utensils,
-    "Study Space": Library,
-};
-
 export type Resource = {
     id: string;
     name: string;
@@ -60,8 +50,7 @@ export type Resource = {
     updatedAt: Date;
 };
 
-
-export default function ResourcesPage() {
+function ResourcesClient() {
     const { searchQuery } = useSearch();
     const [resources, setResources] = useState<Resource[]>(initialResources.map(r => ({...r, id: r.id.toString()})));
     const [editingResource, setEditingResource] = useState<Resource | null>(null);
@@ -196,4 +185,8 @@ export default function ResourcesPage() {
             />
         </div>
     )
+}
+
+export default function ResourcesPage() {
+    return <ResourcesClient />;
 }
