@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearch } from "@/context/SearchProvider";
-import { Bell, MessageCircle, Send, Users } from "lucide-react";
+import { Bell, MessageCircle, Plus, Send, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProjectIdea, ChatMessage as ProjectChatMessage } from "@/lib/project-data";
