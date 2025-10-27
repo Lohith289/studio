@@ -15,6 +15,7 @@ import { StartingLocations } from './components/starting-locations';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import Image from 'next/image';
 
 export default function NavigationPage() {
   const [startPoint, setStartPoint] = useState('');
@@ -81,6 +82,10 @@ export default function NavigationPage() {
     });
   };
 
+  const locationImageSeed = location 
+    ? `${location.latitude.toFixed(2)}${location.longitude.toFixed(2)}`.replace(/[\.-]/g, '')
+    : 'default';
+
   return (
     <div className="space-y-8">
       <div>
@@ -137,37 +142,42 @@ export default function NavigationPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="relative aspect-video w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/campusmap/1200/675')"}} data-ai-hint="map background">
-                <div className="absolute inset-0 bg-black/30" />
-                <div className="relative z-10 text-white">
-                    {locationError ? (
-                        <Alert variant="destructive" className="bg-background/80 max-w-sm mx-auto">
-                          <AlertTitle>Location Error</AlertTitle>
-                          <AlertDescription>
-                            {locationError}
-                          </AlertDescription>
-                        </Alert>
-                    ) : location ? (
-                      <div className="flex flex-col items-center justify-center space-y-4">
-                        <div className="relative flex items-center justify-center">
-                            <div className="absolute h-8 w-8 bg-blue-500/50 rounded-full animate-ping" />
-                            <LocateFixed className="h-8 w-8 text-white" />
-                        </div>
-                        <div className="backdrop-blur-sm bg-black/50 p-3 rounded-lg text-center">
-                          <h3 className="text-lg font-semibold">Your Current Location</h3>
-                          <div className="text-sm mt-1">
-                              <code className="text-base">{location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}</code>
-                          </div>
+              <div className="relative aspect-video w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center">
+                {locationError ? (
+                  <Alert variant="destructive" className="bg-background/80 max-w-sm mx-auto">
+                    <AlertTitle>Location Error</AlertTitle>
+                    <AlertDescription>{locationError}</AlertDescription>
+                  </Alert>
+                ) : location ? (
+                  <>
+                    <Image 
+                      src={`https://picsum.photos/seed/${locationImageSeed}/1200/675`}
+                      alt="A visual representation of the current location"
+                      fill
+                      className="object-cover"
+                      data-ai-hint="location landscape"
+                    />
+                    <div className="absolute inset-0 bg-black/30" />
+                    <div className="relative z-10 flex flex-col items-center justify-center space-y-4 text-white">
+                      <div className="relative flex items-center justify-center">
+                          <div className="absolute h-8 w-8 bg-blue-500/50 rounded-full animate-ping" />
+                          <LocateFixed className="h-8 w-8 text-white" />
+                      </div>
+                      <div className="backdrop-blur-sm bg-black/50 p-3 rounded-lg text-center">
+                        <h3 className="text-lg font-semibold">Your Current Location</h3>
+                        <div className="text-sm mt-1">
+                            <code className="text-base">{location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}</code>
                         </div>
                       </div>
-                    ) : (
-                      <div className="space-y-2 text-white/90">
-                        <LocateFixed className="h-12 w-12 text-white/80 animate-pulse mx-auto" />
-                        <p>Acquiring your location...</p>
-                        <p className="text-xs text-white/70">Please allow location access if prompted.</p>
-                      </div>
-                    )}
-                </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-2 text-muted-foreground">
+                    <LocateFixed className="h-12 w-12 text-muted-foreground/80 animate-pulse mx-auto" />
+                    <p>Acquiring your location...</p>
+                    <p className="text-xs text-muted-foreground/70">Please allow location access if prompted.</p>
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>
