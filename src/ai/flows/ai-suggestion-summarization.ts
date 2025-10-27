@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview Summarizes user suggestions for campus improvements.
+ * @fileOverview Summarizes user suggestions for website improvements.
  *
  * - summarizeSuggestions - A function that summarizes the suggestions.
  * - SummarizeSuggestionsInput - The input type for the summarizeSuggestions function.
@@ -29,7 +29,7 @@ const prompt = ai.definePrompt({
   name: 'summarizeSuggestionsPrompt',
   input: {schema: SummarizeSuggestionsInputSchema},
   output: {schema: SummarizeSuggestionsOutputSchema},
-  prompt: `You are a helpful assistant that summarizes user suggestions to improve a university campus. Provide a concise summary highlighting the main themes and concerns.  The suggestions are:
+  prompt: `You are a helpful assistant that summarizes user suggestions to improve a website. Provide a concise summary highlighting the main themes and concerns.  The suggestions are:
 
   {{#each suggestions}}- {{{this}}}
   {{/each}}`,

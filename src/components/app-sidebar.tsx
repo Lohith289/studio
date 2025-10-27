@@ -28,11 +28,11 @@ const menuItems = [
   { href: '/safety', label: 'Safety Alerts', icon: Shield },
   { href: '/resources', label: 'Resource Locator', icon: Search },
   { href: '/communication', label: 'Communication', icon: MessageSquare },
-  { href: '/feedback', label: 'Feedback', icon: Star },
   { href: '/projects', label: 'Projects', icon: Lightbulb },
 ];
 
 const footerMenuItems = [
+    { href: '/feedback', label: 'Feedback', icon: Star },
     { href: '/help', label: 'Help', icon: LifeBuoy },
     { href: '/settings', label: 'Settings', icon: Settings },
 ]

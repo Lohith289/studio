@@ -10,11 +10,11 @@ import { Sparkles } from "lucide-react";
 import { useState } from "react";
 
 const sampleSuggestions = [
-  "More vegan options in the cafeteria.",
-  "The library is always too crowded, we need more study spaces.",
-  "Wi-Fi is spotty in the science building.",
-  "Could we have more bike racks near the main entrance?",
-  "The gym should be open 24/7 during exam weeks.",
+  "The navigation menu is a bit confusing on mobile.",
+  "It would be great if there was a dark mode.",
+  "The search bar could be more prominent on the homepage.",
+  "Page loading feels a bit slow on the resources page.",
+  "Can you add a calendar view for events?",
 ];
 
 export function FeedbackSection() {
@@ -36,7 +36,7 @@ export function FeedbackSection() {
         setSubmitting(false);
         toast({
             title: "Feedback Submitted!",
-            description: "Thanks for helping us improve the campus.",
+            description: "Thanks for helping us improve the website.",
         });
     }, 500);
   };
@@ -65,7 +65,7 @@ export function FeedbackSection() {
           <CardHeader>
             <CardTitle>Submit Your Feedback</CardTitle>
             <CardDescription>
-              Have an idea to improve campus life? Let us know!
+              Have an idea to improve the website? Let us know!
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleSubmit}>
@@ -75,7 +75,7 @@ export function FeedbackSection() {
                   <Label htmlFor="suggestion">Your Suggestion</Label>
                   <Textarea 
                     id="suggestion" 
-                    placeholder="e.g., More water fountains in the quad..."
+                    placeholder="e.g., The homepage could be more personalized..."
                     value={newSuggestion}
                     onChange={(e) => setNewSuggestion(e.target.value)}
                     rows={4}
@@ -97,7 +97,7 @@ export function FeedbackSection() {
           <CardHeader>
             <CardTitle>Community Feedback</CardTitle>
             <CardDescription>
-              Here's what other students are suggesting.
+              Here's what other users are suggesting.
             </CardDescription>
           </CardHeader>
           <CardContent>
