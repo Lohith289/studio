@@ -107,6 +107,7 @@ export default function NavigationPage() {
                   placeholder="e.g., Main Library"
                   value={startPoint}
                   onChange={(e) => setStartPoint(e.target.value)}
+                  suppressHydrationWarning={true}
                 />
               </div>
               <div className="space-y-2">
@@ -116,6 +117,7 @@ export default function NavigationPage() {
                   placeholder="e.g., Science Building, Room 101"
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
+                  suppressHydrationWarning={true}
                 />
               </div>
               <Button className="w-full" onClick={handleGetDirections}>
