@@ -63,10 +63,6 @@ export default function SettingsPage() {
               <Label htmlFor="campus-announcements">Campus Announcements</Label>
               <Switch id="campus-announcements" defaultChecked />
             </div>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="event-reminders">Event Reminders</Label>
-              <Switch id="event-reminders" />
-            </div>
              <div className="flex items-center justify-between">
               <Label htmlFor="message-notifications">New Messages</Label>
               <Switch id="message-notifications" defaultChecked />
