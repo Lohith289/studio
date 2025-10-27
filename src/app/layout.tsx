@@ -50,7 +50,7 @@ export default function RootLayout({
         >
           <SearchProvider>
             <SidebarProvider>
-              <Sidebar>
+              <Sidebar collapsible="icon">
                 <AppSidebar />
                 <SidebarRail />
               </Sidebar>

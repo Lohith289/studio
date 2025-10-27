@@ -8,6 +8,8 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
 import {
@@ -22,6 +24,7 @@ import {
   Lightbulb,
   Sparkles,
 } from 'lucide-react';
+import { Button } from './ui/button';
 
 const menuItems = [
   { href: '/', label: 'Home', icon: Home },
@@ -41,6 +44,7 @@ const footerMenuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { toggleSidebar } = useSidebar();
 
   const isActive = (href: string) => {
     return href === '/' ? pathname === '/' : pathname.startsWith(href);
@@ -49,13 +53,15 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <Logo className="text-primary" />
-          <span className="text-lg font-semibold font-headline">
-            <span className="text-red-600">U</span>ni
-            <span className="text-red-600">V</span>erse
-          </span>
-        </div>
+        <Button variant="ghost" className="h-auto p-0" onClick={toggleSidebar}>
+          <div className="flex items-center gap-2 p-2">
+            <Logo className="text-primary" />
+            <span className="text-lg font-semibold font-headline group-data-[collapsible=icon]:hidden">
+              <span className="text-red-600">U</span>ni
+              <span className="text-red-600">V</span>erse
+            </span>
+          </div>
+        </Button>
       </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
@@ -68,7 +74,7 @@ export function AppSidebar() {
               >
                 <Link href={item.href}>
                   <item.icon />
-                  <span>{item.label}</span>
+                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -86,7 +92,7 @@ export function AppSidebar() {
               >
                 <Link href={item.href}>
                   <item.icon />
-                  <span>{item.label}</span>
+                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
