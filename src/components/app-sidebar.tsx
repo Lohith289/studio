@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
 import {
-  LayoutGrid,
+  Home,
   Map,
   Shield,
   Search,
@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 
 const menuItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutGrid },
+  { href: '/', label: 'Home', icon: Home },
   { href: '/navigation', label: 'Navigation', icon: Map },
   { href: '/safety', label: 'Safety Alerts', icon: Shield },
   { href: '/resources', label: 'Resource Locator', icon: Search },
