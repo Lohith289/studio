@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -82,6 +82,11 @@ export default function LostAndFoundPage() {
   const [status, setStatus] = useState<'Lost' | 'Found'>('Lost');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -292,7 +297,7 @@ export default function LostAndFoundPage() {
                 </CardContent>
                  <CardFooter className="flex justify-between items-center text-xs text-muted-foreground p-4 pt-0">
                     <p className="flex-shrink-0">
-                      Reported: {item.reportedAt.toLocaleDateString()}
+                      Reported: {isClient ? item.reportedAt.toLocaleDateString() : '...'}
                     </p>
                     <div className="flex items-center gap-1">
                         <Button variant="outline" size="sm" onClick={() => handleStatusChange(item.id)}>
