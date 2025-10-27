@@ -1,3 +1,4 @@
+
 'use client';
 
 import { summarizeSuggestions } from "@/ai/flows/ai-suggestion-summarization";
@@ -30,15 +31,25 @@ export function FeedbackSection() {
     if (!newSuggestion.trim()) return;
 
     setSubmitting(true);
-    setTimeout(() => { // Simulate network request
-        setSuggestions(prev => [...prev, newSuggestion.trim()]);
-        setNewSuggestion('');
-        setSubmitting(false);
-        toast({
-            title: "Feedback Submitted!",
-            description: "Thanks for helping us improve the website.",
-        });
-    }, 500);
+    
+    const recipient = 'feedback@universe.com';
+    const subject = 'New Website Feedback';
+    const body = `A user has submitted the following feedback for the website:\n\n"${newSuggestion.trim()}"`;
+    const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Open user's default email client
+    window.location.href = mailtoLink;
+
+    // We can add the suggestion to our list optimistically
+    setSuggestions(prev => [...prev, newSuggestion.trim()]);
+    setNewSuggestion('');
+    
+    toast({
+        title: "Feedback Ready to Send",
+        description: "Your email client has been opened to send your feedback.",
+    });
+
+    setSubmitting(false);
   };
 
   const handleSummarize = async () => {
@@ -85,7 +96,7 @@ export function FeedbackSection() {
             </CardContent>
             <CardFooter>
               <Button type="submit" disabled={submitting || !newSuggestion.trim()}>
-                {submitting ? 'Submitting...' : 'Submit Suggestion'}
+                {submitting ? 'Preparing...' : 'Submit Suggestion'}
               </Button>
             </CardFooter>
           </form>
