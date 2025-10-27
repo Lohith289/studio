@@ -172,6 +172,24 @@ export default function NavigationPage() {
             </CardContent>
           </Card>
 
+          {directions && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Route className="h-5 w-5" /> Your Directions
+                </CardTitle>
+                <CardDescription>
+                  Follow these steps to reach your destination.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="whitespace-pre-line text-sm text-muted-foreground">
+                  {directions}
+                </p>
+              </CardContent>
+            </Card>
+          )}
+
           <StartingLocations />
         </div>
 
@@ -249,23 +267,6 @@ export default function NavigationPage() {
               </div>
             </CardContent>
           </Card>
-           {directions && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Route className="h-5 w-5" /> Your Directions
-                </CardTitle>
-                <CardDescription>
-                  Follow these steps to reach your destination.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="whitespace-pre-line text-sm text-muted-foreground">
-                  {directions}
-                </p>
-              </CardContent>
-            </Card>
-          )}
         </div>
       </div>
     </div>
