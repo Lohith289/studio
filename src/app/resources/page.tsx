@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ResourceDialog } from "./components/resource-dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useSearch } from "@/context/SearchProvider";
 
 const initialResources = [
   { id: "1", name: "Main Library", type: "Library", icon: Library, occupancy: 78, status: "Busy" },
@@ -59,19 +60,19 @@ export type Resource = {
 
 
 export default function ResourcesPage() {
-    const [searchTerm, setSearchTerm] = useState('');
+    const { searchQuery } = useSearch();
     const [resources, setResources] = useState<Resource[]>(initialResources.map(r => ({...r, id: r.id.toString()})));
     const [editingResource, setEditingResource] = useState<Resource | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { toast } = useToast();
 
     const filteredResources = useMemo(() => {
-        if (!searchTerm) return resources;
+        if (!searchQuery) return resources;
         return resources.filter(resource =>
-            resource.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            resource.type.toLowerCase().includes(searchTerm.toLowerCase())
+            resource.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            resource.type.toLowerCase().includes(searchQuery.toLowerCase())
         );
-    }, [searchTerm, resources]);
+    }, [searchQuery, resources]);
 
     const handleSaveResource = (resourceData: Omit<Resource, 'id' | 'status'>) => {
         if (editingResource) {
@@ -121,16 +122,6 @@ export default function ResourcesPage() {
                     <Plus className="mr-2 h-4 w-4" />
                     Add Resource
                 </Button>
-            </div>
-
-            <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input 
-                    placeholder="Search for a resource (e.g., 'Computer Lab')" 
-                    className="pl-10 text-lg py-6"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)} 
-                />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

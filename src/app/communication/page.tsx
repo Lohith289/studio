@@ -7,8 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
+import { useSearch } from "@/context/SearchProvider";
 import { Bell, MessageCircle, Users } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 const announcements = [
     { title: "Campus-wide WiFi Upgrade", date: "2024-10-26", sender: "IT Services", content: "We are pleased to announce a campus-wide WiFi upgrade starting next week..." },
@@ -23,12 +24,22 @@ const messages = [
 
 export default function CommunicationPage() {
     const { toast } = useToast();
+    const { searchQuery } = useSearch();
+
     const handleCreateGroup = () => {
         toast({
             title: "Feature not available",
             description: "Creating new groups is coming soon!",
         });
     }
+
+    const filteredMessages = useMemo(() => {
+        if (!searchQuery) return messages;
+        return messages.filter(msg =>
+            msg.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            msg.lastMessage.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+    }, [searchQuery]);
 
     return (
         <div className="space-y-8">
@@ -68,10 +79,10 @@ export default function CommunicationPage() {
                     <Card className="h-[600px] flex">
                         <div className="w-1/3 border-r">
                              <div className="p-4 border-b">
-                                <Input placeholder="Search messages..." />
+                                <p className="text-sm text-muted-foreground">Using global search...</p>
                             </div>
                             <div className="p-2">
-                                {messages.map((msg, index) => (
+                                {filteredMessages.map((msg, index) => (
                                     <div key={index} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted cursor-pointer">
                                         <Avatar>
                                             <AvatarImage src={msg.avatar} data-ai-hint="person avatar" />
