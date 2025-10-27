@@ -6,16 +6,26 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Lightbulb, Plus, Pencil, UserMinus, UserPlus, Users } from "lucide-react";
+import { Lightbulb, Plus, Pencil, UserMinus, UserPlus, Users, MessageSquare, Send } from "lucide-react";
 import { ProjectIdeaDialog } from "./project-idea-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
 
 type ProjectMember = {
     id: number;
     name: string;
     avatar: string;
 };
+
+type ChatMessage = {
+    id: number;
+    senderId: number;
+    senderName: string;
+    senderAvatar: string;
+    message: string;
+    timestamp: string;
+}
 
 export type ProjectIdea = {
     id: number;
@@ -24,10 +34,13 @@ export type ProjectIdea = {
     skills: string;
     ownerId: number;
     members: ProjectMember[];
+    chat: ChatMessage[];
 };
 
 // Assume current user for demo purposes
 const CURRENT_USER_ID = 1;
+const CURRENT_USER_NAME = "You";
+const CURRENT_USER_AVATAR = "https://picsum.photos/seed/user1/40/40";
 
 const sampleIdeas: ProjectIdea[] = [
     {
@@ -39,6 +52,10 @@ const sampleIdeas: ProjectIdea[] = [
         members: [
             { id: 1, name: "You", avatar: "https://picsum.photos/seed/user1/40/40" },
             { id: 2, name: "Jane Doe", avatar: "https://picsum.photos/seed/user2/40/40" },
+        ],
+        chat: [
+            { id: 1, senderId: 2, senderName: "Jane Doe", senderAvatar: "https://picsum.photos/seed/user2/40/40", message: "Hey! Great idea. I've got some experience with Firebase.", timestamp: "10:30 AM" },
+            { id: 2, senderId: 1, senderName: "You", senderAvatar: "https://picsum.photos/seed/user1/40/40", message: "Awesome! Welcome aboard. We can start by outlining the main features.", timestamp: "10:32 AM" },
         ]
     },
     {
@@ -50,7 +67,8 @@ const sampleIdeas: ProjectIdea[] = [
         members: [
             { id: 2, name: "Jane Doe", avatar: "https://picsum.photos/seed/user2/40/40" },
             { id: 3, name: "John Smith", avatar: "https://picsum.photos/seed/user3/40/40" }
-        ]
+        ],
+        chat: [],
     },
     {
         id: 3,
@@ -60,7 +78,8 @@ const sampleIdeas: ProjectIdea[] = [
         ownerId: 1,
         members: [
              { id: 1, name: "You", avatar: "https://picsum.photos/seed/user1/40/40" },
-        ]
+        ],
+        chat: [],
     }
 ];
 
@@ -69,9 +88,10 @@ function ProjectIdeasClient() {
     const [ideas, setIdeas] = useState<ProjectIdea[]>(sampleIdeas);
     const [editingIdea, setEditingIdea] = useState<ProjectIdea | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [chatMessages, setChatMessages] = useState<{[key: number]: string}>({});
     const { toast } = useToast();
     
-    const handleSaveIdea = (ideaData: Omit<ProjectIdea, 'id' | 'ownerId' | 'members'>) => {
+    const handleSaveIdea = (ideaData: Omit<ProjectIdea, 'id' | 'ownerId' | 'members' | 'chat'>) => {
         if (editingIdea) {
             // Edit existing idea
             setIdeas(ideas.map(i => i.id === editingIdea.id ? { ...editingIdea, ...ideaData } : i));
@@ -83,6 +103,7 @@ function ProjectIdeasClient() {
                 ...ideaData,
                 ownerId: CURRENT_USER_ID,
                 members: [{id: CURRENT_USER_ID, name: "You", avatar: "https://picsum.photos/seed/user1/40/40"}],
+                chat: [],
             };
             setIdeas([newProject, ...ideas]);
             toast({ title: "Idea Posted!", description: "Your project idea has been shared with the community." });
@@ -120,6 +141,28 @@ function ProjectIdeasClient() {
             return idea;
         }));
         toast({ title: "Member Removed", description: "The user has been removed from the project." });
+    };
+
+    const handleSendMessage = (ideaId: number) => {
+        const message = chatMessages[ideaId]?.trim();
+        if (!message) return;
+
+        setIdeas(ideas.map(idea => {
+            if (idea.id === ideaId) {
+                const newChatMessage: ChatMessage = {
+                    id: idea.chat.length + 1,
+                    senderId: CURRENT_USER_ID,
+                    senderName: CURRENT_USER_NAME,
+                    senderAvatar: CURRENT_USER_AVATAR,
+                    message,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+                return { ...idea, chat: [...idea.chat, newChatMessage] };
+            }
+            return idea;
+        }));
+
+        setChatMessages(prev => ({...prev, [ideaId]: ''}));
     };
 
     return (
@@ -160,13 +203,19 @@ function ProjectIdeasClient() {
                                 <Tabs defaultValue="details">
                                     <CardHeader>
                                         <CardTitle>{idea.title}</CardTitle>
-                                        <div className="flex justify-between items-center">
+                                        <div className="flex justify-between items-start">
                                             <TabsList>
                                                 <TabsTrigger value="details">Details</TabsTrigger>
                                                 <TabsTrigger value="team">
                                                     <Users className="mr-2 h-4 w-4" />
                                                     Team ({idea.members.length})
                                                 </TabsTrigger>
+                                                {isMember && (
+                                                    <TabsTrigger value="chat">
+                                                        <MessageSquare className="mr-2 h-4 w-4" />
+                                                        Chat
+                                                    </TabsTrigger>
+                                                )}
                                             </TabsList>
                                             {isOwner && (
                                                 <Button variant="outline" size="sm" onClick={() => handleEdit(idea)}>
@@ -175,7 +224,7 @@ function ProjectIdeasClient() {
                                             )}
                                         </div>
                                     </CardHeader>
-                                    <TabsContent value="details" className="px-6">
+                                    <TabsContent value="details" className="px-6 pb-6">
                                         <p className="text-muted-foreground mb-4">{idea.description}</p>
                                         <div className="flex flex-wrap gap-2">
                                             {idea.skills.split(',').map(skill => skill.trim() && (
@@ -183,7 +232,7 @@ function ProjectIdeasClient() {
                                             ))}
                                         </div>
                                     </TabsContent>
-                                    <TabsContent value="team" className="px-6">
+                                    <TabsContent value="team" className="px-6 pb-6">
                                         <div className="space-y-4">
                                             {idea.members.map(member => (
                                                 <div key={member.id} className="flex items-center justify-between">
@@ -204,14 +253,41 @@ function ProjectIdeasClient() {
                                             ))}
                                         </div>
                                     </TabsContent>
-                                    <CardFooter className="mt-4 flex justify-end">
-                                        {!isMember && (
+                                    <TabsContent value="chat" className="px-6 pb-6">
+                                        <div className="border rounded-lg h-80 flex flex-col">
+                                            <div className="flex-1 p-4 space-y-4 overflow-y-auto">
+                                                {idea.chat.map(chatMsg => (
+                                                    <div key={chatMsg.id} className={`flex items-start gap-3 ${chatMsg.senderId === CURRENT_USER_ID ? 'justify-end' : ''}`}>
+                                                        {chatMsg.senderId !== CURRENT_USER_ID && <Avatar className="h-8 w-8"><AvatarImage src={chatMsg.senderAvatar} /><AvatarFallback>{chatMsg.senderName.charAt(0)}</AvatarFallback></Avatar>}
+                                                        <div className={`rounded-lg px-3 py-2 max-w-xs ${chatMsg.senderId === CURRENT_USER_ID ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                                            <p className="text-sm">{chatMsg.message}</p>
+                                                            <p className={`text-xs mt-1 ${chatMsg.senderId === CURRENT_USER_ID ? 'text-primary-foreground/70' : 'text-muted-foreground/70'}`}>{chatMsg.senderName}, {chatMsg.timestamp}</p>
+                                                        </div>
+                                                        {chatMsg.senderId === CURRENT_USER_ID && <Avatar className="h-8 w-8"><AvatarImage src={chatMsg.senderAvatar} /><AvatarFallback>{chatMsg.senderName.charAt(0)}</AvatarFallback></Avatar>}
+                                                    </div>
+                                                ))}
+                                                {idea.chat.length === 0 && <p className="text-center text-sm text-muted-foreground pt-4">No messages yet. Start the conversation!</p>}
+                                            </div>
+                                            <div className="p-2 border-t flex items-center gap-2">
+                                                <Input 
+                                                    placeholder="Type a message..." 
+                                                    className="flex-1"
+                                                    value={chatMessages[idea.id] || ''}
+                                                    onChange={(e) => setChatMessages(prev => ({...prev, [idea.id]: e.target.value}))}
+                                                    onKeyDown={(e) => e.key === 'Enter' && handleSendMessage(idea.id)}
+                                                />
+                                                <Button size="icon" onClick={() => handleSendMessage(idea.id)}><Send className="h-4 w-4"/></Button>
+                                            </div>
+                                        </div>
+                                    </TabsContent>
+                                    {!isMember && (
+                                        <CardFooter className="mt-4 flex justify-end">
                                             <Button onClick={() => handleJoinProject(idea.id)}>
                                                 <UserPlus className="mr-2 h-4 w-4" />
                                                 Join Project
                                             </Button>
-                                        )}
-                                    </CardFooter>
+                                        </CardFooter>
+                                    )}
                                 </Tabs>
                             </Card>
                         );
@@ -236,3 +312,4 @@ export function ProjectIdeasSection() {
     );
 }
 
+    
