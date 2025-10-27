@@ -12,7 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 type ProjectIdeaDialogProps = {
     isOpen: boolean;
     onOpenChange: (isOpen: boolean) => void;
-    onSave: (idea: Omit<ProjectIdea, 'id'>) => void;
+    onSave: (idea: Omit<ProjectIdea, 'id' | 'ownerId' | 'members'>) => void;
     projectIdea: ProjectIdea | null;
 }
 
