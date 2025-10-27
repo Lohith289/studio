@@ -32,6 +32,11 @@ const menuItems = [
   { href: '/projects', label: 'Projects', icon: Lightbulb },
 ];
 
+const footerMenuItems = [
+    { href: '/help', label: 'Help', icon: LifeBuoy },
+    { href: '/settings', label: 'Settings', icon: Settings },
+]
+
 export function AppSidebar() {
   const pathname = usePathname();
 
@@ -70,18 +75,20 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-2">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Help">
-              <LifeBuoy />
-              <span>Help</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Settings">
-              <Settings />
-              <span>Settings</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {footerMenuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+               <SidebarMenuButton
+                asChild
+                isActive={isActive(item.href)}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
         </SidebarMenu>
       </SidebarFooter>
     </>
