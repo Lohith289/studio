@@ -26,8 +26,15 @@ export default function NavigationPage() {
     longitude: number;
   } | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+
     if (!navigator.geolocation) {
       setLocationError('Geolocation is not supported by your browser.');
       toast({
@@ -64,7 +71,7 @@ export default function NavigationPage() {
     // Cleanup watcher on component unmount
     return () => navigator.geolocation.clearWatch(watcher);
 
-  }, [toast]);
+  }, [toast, isClient]);
 
   const handleGetDirections = () => {
     if (!startPoint || !destination) {
@@ -143,7 +150,12 @@ export default function NavigationPage() {
             </CardHeader>
             <CardContent>
               <div className="relative aspect-video w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center">
-                {locationError ? (
+                {!isClient ? (
+                   <div className="space-y-2 text-muted-foreground">
+                    <LocateFixed className="h-12 w-12 text-muted-foreground/80 animate-pulse mx-auto" />
+                    <p>Loading Map...</p>
+                  </div>
+                ) : locationError ? (
                   <Alert variant="destructive" className="bg-background/80 max-w-sm mx-auto">
                     <AlertTitle>Location Error</AlertTitle>
                     <AlertDescription>{locationError}</AlertDescription>
