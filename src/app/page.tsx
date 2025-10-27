@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bell, Calendar, Navigation, Shield } from "lucide-react";
+import { ArrowRight, Bell, Navigation, Shield, PackageSearch } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from 'next/link';
 
@@ -22,9 +22,23 @@ const quickLinks = [
   {
     title: "Resource Locator",
     description: "Locate labs, libraries, and more.",
-    icon: Calendar,
+    icon: PackageSearch,
     href: "/resources",
     image: PlaceHolderImages.find(img => img.id === 'dashboard-resources'),
+  },
+  {
+    title: "Safety Alerts",
+    description: "Stay informed about campus safety.",
+    icon: Shield,
+    href: "/safety",
+    image: PlaceHolderImages.find(img => img.id === 'dashboard-safety'),
+  },
+  {
+    title: "Lost & Found",
+    description: "Report or find lost items on campus.",
+    icon: PackageSearch,
+    href: "/lost-and-found",
+    image: PlaceHolderImages.find(img => img.id === 'dashboard-lost-found'),
   },
 ];
 
