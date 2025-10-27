@@ -11,8 +11,8 @@ import { useSearch } from "@/context/SearchProvider";
 import { Bell, MessageCircle, Send, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ProjectIdea } from "@/lib/project-data";
-import { sampleIdeas } from "@/lib/project-data";
+import type { ProjectIdea, ChatMessage as ProjectChatMessage } from "@/lib/project-data";
+import { sampleIdeas, CURRENT_USER_ID, CURRENT_USER_AVATAR, CURRENT_USER_NAME } from "@/lib/project-data";
 import Link from "next/link";
 
 
@@ -37,11 +37,11 @@ type Message = {
 };
 
 const initialMessages: Message[] = [
-    { 
+    {
         id: 1,
-        name: "Alice Johnson", 
-        lastMessage: "Hey, are you free to study later?", 
-        time: "2:30 PM", 
+        name: "Alice Johnson",
+        lastMessage: "Hey, are you free to study later?",
+        time: "2:30 PM",
         avatar: "https://picsum.photos/seed/msg1/40/40",
         chatHistory: [
             { sender: 'other', text: "Just a reminder about the project deadline tomorrow.", time: "1:00 PM" },
@@ -49,21 +49,21 @@ const initialMessages: Message[] = [
             { sender: 'other', text: "Hey, are you free to study later?", time: "2:30 PM" },
         ]
     },
-    { 
+    {
         id: 2,
-        name: "Project Group: CS451", 
-        lastMessage: "Let's meet at 5 PM in the library.", 
-        time: "1:15 PM", 
+        name: "Project Group: CS451",
+        lastMessage: "Let's meet at 5 PM in the library.",
+        time: "1:15 PM",
         avatar: "https://picsum.photos/seed/msg2/40/40",
         chatHistory: [
              { sender: 'other', text: "Let's meet at 5 PM in the library.", time: "1:15 PM" },
         ]
     },
-    { 
+    {
         id: 3,
-        name: "Dr. Evans", 
-        lastMessage: "Your assignment has been graded.", 
-        time: "11:45 AM", 
+        name: "Dr. Evans",
+        lastMessage: "Your assignment has been graded.",
+        time: "11:45 AM",
         avatar: "https://picsum.photos/seed/msg3/40/40",
         chatHistory: [
              { sender: 'other', text: "Your assignment has been graded.", time: "11:45 AM" },
@@ -78,13 +78,24 @@ export default function CommunicationPage() {
     const [selectedChat, setSelectedChat] = useState<Message | null>(null);
     const [newMessage, setNewMessage] = useState('');
     const chatContainerRef = useRef<HTMLDivElement>(null);
-    const [projectGroups] = useState<ProjectIdea[]>(sampleIdeas);
+    
+    const [projectGroups, setProjectGroups] = useState<ProjectIdea[]>(sampleIdeas);
+    const [selectedGroupChat, setSelectedGroupChat] = useState<ProjectIdea | null>(null);
+    const [newGroupMessage, setNewGroupMessage] = useState('');
+    const groupChatContainerRef = useRef<HTMLDivElement>(null);
+
 
     useEffect(() => {
       if (chatContainerRef.current) {
         chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
       }
     }, [selectedChat?.chatHistory]);
+
+    useEffect(() => {
+      if (groupChatContainerRef.current) {
+        groupChatContainerRef.current.scrollTop = groupChatContainerRef.current.scrollHeight;
+      }
+    }, [selectedGroupChat?.chat]);
 
 
     const filteredMessages = useMemo(() => {
@@ -94,6 +105,13 @@ export default function CommunicationPage() {
             msg.lastMessage.toLowerCase().includes(searchQuery.toLowerCase())
         );
     }, [searchQuery, messages]);
+
+    const filteredProjectGroups = useMemo(() => {
+        if (!searchQuery) return projectGroups;
+        return projectGroups.filter(group =>
+            group.title.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+    }, [searchQuery, projectGroups]);
 
     const handleSendMessage = () => {
         if (!newMessage.trim() || !selectedChat) return;
@@ -125,6 +143,32 @@ export default function CommunicationPage() {
         setMessages([updatedChat, ...otherChats]);
         setNewMessage('');
     }
+
+    const handleSendGroupMessage = () => {
+        if (!newGroupMessage.trim() || !selectedGroupChat) return;
+
+        const newChatMessage: ProjectChatMessage = {
+            id: selectedGroupChat.chat.length + 1,
+            senderId: CURRENT_USER_ID,
+            senderName: CURRENT_USER_NAME,
+            senderAvatar: CURRENT_USER_AVATAR,
+            message: newGroupMessage,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        const updatedProjectGroups = projectGroups.map(group => {
+            if (group.id === selectedGroupChat.id) {
+                const updatedGroup = { ...group, chat: [...group.chat, newChatMessage] };
+                setSelectedGroupChat(updatedGroup);
+                return updatedGroup;
+            }
+            return group;
+        });
+
+        setProjectGroups(updatedProjectGroups);
+        setNewGroupMessage('');
+    }
+
 
     return (
         <div className="space-y-8">
@@ -236,47 +280,83 @@ export default function CommunicationPage() {
                 </TabsContent>
 
                 <TabsContent value="groups" className="mt-6">
-                     <Card>
-                        <CardHeader>
-                            <CardTitle>Project Groups</CardTitle>
-                            <CardDescription>
-                                Your project group chats. Click to view the project.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-2">
-                            {projectGroups.map(group => (
-                                 <Link href="/projects" key={group.id} className="block">
-                                    <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted cursor-pointer transition-colors">
-                                        <Avatar>
-                                            <AvatarImage src={`https://picsum.photos/seed/proj${group.id}/40/40`} data-ai-hint="project logo" />
-                                            <AvatarFallback>{group.title.charAt(0)}</AvatarFallback>
-                                        </Avatar>
-                                        <div className="flex-1">
-                                            <p className="font-semibold">{group.title}</p>
-                                            <p className="text-sm text-muted-foreground">
-                                                {group.members.length} member{group.members.length === 1 ? '' : 's'}
-                                            </p>
-                                        </div>
-                                        <div className="flex -space-x-2 overflow-hidden">
-                                            {group.members.slice(0, 3).map(member => (
-                                                <Avatar key={member.id} className="h-6 w-6 border-2 border-background">
-                                                    <AvatarImage src={member.avatar} data-ai-hint="person avatar" />
-                                                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
-                                                </Avatar>
-                                            ))}
+                     <Card className="h-[600px] flex">
+                        <div className="w-1/3 border-r flex flex-col">
+                            <div className="p-4 border-b">
+                                <p className="text-sm text-muted-foreground truncate">
+                                    {searchQuery ? (
+                                        <>Filtering for: <span className="font-semibold text-foreground">{searchQuery}</span></>
+                                    ) : "Use the top search bar to filter."}
+                                </p>
+                            </div>
+                            <div className="p-2 flex-1 overflow-y-auto">
+                                {filteredProjectGroups.map(group => (
+                                     <div key={group.id} className="block" onClick={() => setSelectedGroupChat(group)}>
+                                        <div className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer ${selectedGroupChat?.id === group.id ? 'bg-muted' : 'hover:bg-muted'}`}>
+                                            <Avatar>
+                                                <AvatarImage src={`https://picsum.photos/seed/proj${group.id}/40/40`} data-ai-hint="project logo" />
+                                                <AvatarFallback>{group.title.charAt(0)}</AvatarFallback>
+                                            </Avatar>
+                                            <div className="flex-1 overflow-hidden">
+                                                <p className="font-semibold truncate">{group.title}</p>
+                                                <p className="text-sm text-muted-foreground truncate">
+                                                    {group.members.length} member{group.members.length === 1 ? '' : 's'}
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
-                                </Link>
-                            ))}
-                             {projectGroups.length === 0 && (
-                                <div className="text-center text-muted-foreground py-8">
-                                    <p>You haven't joined any project groups yet.</p>
-                                    <Button variant="link" className="mt-2" onClick={() => router.push('/projects')}>
-                                        Explore projects
-                                    </Button>
+                                ))}
+                            </div>
+                            <div className="p-4 border-t">
+                                 <Button variant="outline" className="w-full" onClick={() => router.push('/projects')}>
+                                    <Plus className="mr-2 h-4 w-4"/>
+                                    Find or Create Projects
+                                </Button>
+                            </div>
+                        </div>
+                         <div className="w-2/3 flex flex-col">
+                            {selectedGroupChat ? (
+                                <>
+                                    <div className="p-4 border-b flex items-center gap-3">
+                                        <Avatar>
+                                            <AvatarImage src={`https://picsum.photos/seed/proj${selectedGroupChat.id}/40/40`} data-ai-hint="project logo" />
+                                            <AvatarFallback>{selectedGroupChat.title.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <div>
+                                            <h3 className="font-semibold">{selectedGroupChat.title}</h3>
+                                            <Link href="/projects" className="text-xs text-primary hover:underline">View Project Details</Link>
+                                        </div>
+                                    </div>
+                                    <div ref={groupChatContainerRef} className="flex-1 p-4 space-y-4 overflow-y-auto bg-muted/20">
+                                        {selectedGroupChat.chat.map((chatMsg) => (
+                                            <div key={chatMsg.id} className={`flex items-start gap-3 ${chatMsg.senderId === CURRENT_USER_ID ? 'justify-end' : ''}`}>
+                                                {chatMsg.senderId !== CURRENT_USER_ID && <Avatar className="h-8 w-8"><AvatarImage src={chatMsg.senderAvatar} /><AvatarFallback>{chatMsg.senderName.charAt(0)}</AvatarFallback></Avatar>}
+                                                <div className={`rounded-lg px-3 py-2 max-w-xs ${chatMsg.senderId === CURRENT_USER_ID ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                                    <p className="text-sm font-semibold">{chatMsg.senderName}</p>
+                                                    <p className="text-sm mt-1">{chatMsg.message}</p>
+                                                    <p className={`text-xs mt-1 text-right ${chatMsg.senderId === CURRENT_USER_ID ? 'text-primary-foreground/70' : 'text-muted-foreground/70'}`}>{chatMsg.timestamp}</p>
+                                                </div>
+                                                {chatMsg.senderId === CURRENT_USER_ID && <Avatar className="h-8 w-8"><AvatarImage src={chatMsg.senderAvatar} /><AvatarFallback>{chatMsg.senderName.charAt(0)}</AvatarFallback></Avatar>}
+                                            </div>
+                                        ))}
+                                         {selectedGroupChat.chat.length === 0 && <p className="text-center text-sm text-muted-foreground pt-4">No messages yet. Start the conversation!</p>}
+                                    </div>
+                                    <div className="p-4 border-t flex items-center gap-2">
+                                        <Input 
+                                            placeholder="Type a message..." 
+                                            value={newGroupMessage}
+                                            onChange={(e) => setNewGroupMessage(e.target.value)}
+                                            onKeyDown={(e) => e.key === 'Enter' && handleSendGroupMessage()}
+                                        />
+                                        <Button size="icon" onClick={handleSendGroupMessage}><Send className="h-4 w-4"/></Button>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="flex-1 flex items-center justify-center text-muted-foreground">
+                                    Select a group to start messaging.
                                 </div>
                             )}
-                        </CardContent>
+                        </div>
                     </Card>
                 </TabsContent>
             </Tabs>
