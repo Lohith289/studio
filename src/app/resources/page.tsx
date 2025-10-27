@@ -1,10 +1,11 @@
 
+
 'use client';
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Building, Library, FlaskConical, Monitor, Utensils, Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ResourceDialog } from "./components/resource-dialog";
@@ -14,24 +15,21 @@ import { useSearch } from "@/context/SearchProvider";
 import { formatDistanceToNow } from 'date-fns';
 
 const initialResources = [
-  { id: "1", name: "Main Library", type: "Library", icon: Library, occupancy: 78, status: "Busy", updatedAt: new Date(Date.now() - 2 * 60 * 1000) },
-  { id: "2", name: "Science Building - Comp Lab 1", type: "Computer Lab", icon: Monitor, occupancy: 92, status: "Almost Full", updatedAt: new Date(Date.now() - 5 * 60 * 1000) },
-  { id: "3", name: "Student Union", type: "Student Center", icon: Building, occupancy: 45, status: "Moderate", updatedAt: new Date(Date.now() - 10 * 60 * 1000) },
-  { id: "4", name: "Chemistry Lab 3B", type: "Lab", icon: FlaskConical, occupancy: 25, status: "Available", updatedAt: new Date(Date.now() - 1 * 60 * 1000) },
-  { id: "5", name: "Central Cafeteria", type: "Dining", icon: Utensils, occupancy: 60, status: "Busy", updatedAt: new Date(Date.now() - 3 * 60 * 1000) },
-  { id: "6", name: "Quiet Study Area - 3rd Floor", type: "Study Space", icon: Library, occupancy: 15, status: "Available", updatedAt: new Date(Date.now() - 8 * 60 * 1000) },
-  { id: "7", name: "Engineering Building - Mac Lab", type: "Computer Lab", icon: Monitor, occupancy: 85, status: "Busy", updatedAt: new Date(Date.now() - 4 * 60 * 1000) },
-  { id: "8", name: "South Dining Hall", type: "Dining", icon: Utensils, occupancy: 33, status: "Moderate", updatedAt: new Date(Date.now() - 12 * 60 * 1000) },
+  { id: "1", name: "Main Library", type: "Library", occupancy: 78, updatedAt: new Date(Date.now() - 2 * 60 * 1000) },
+  { id: "2", name: "Science Building - Comp Lab 1", type: "Computer Lab", occupancy: 92, updatedAt: new Date(Date.now() - 5 * 60 * 1000) },
+  { id: "3", name: "Student Union", type: "Student Center", occupancy: 45, updatedAt: new Date(Date.now() - 10 * 60 * 1000) },
+  { id: "4", name: "Chemistry Lab 3B", type: "Lab", occupancy: 25, updatedAt: new Date(Date.now() - 1 * 60 * 1000) },
+  { id: "5", name: "Central Cafeteria", type: "Dining", occupancy: 60, updatedAt: new Date(Date.now() - 3 * 60 * 1000) },
+  { id: "6", name: "Quiet Study Area - 3rd Floor", type: "Study Space", occupancy: 15, updatedAt: new Date(Date.now() - 8 * 60 * 1000) },
+  { id: "7", name: "Engineering Building - Mac Lab", type: "Computer Lab", occupancy: 85, updatedAt: new Date(Date.now() - 4 * 60 * 1000) },
+  { id: "8", name: "South Dining Hall", type: "Dining", occupancy: 33, updatedAt: new Date(Date.now() - 12 * 60 * 1000) },
 ];
 
 const getStatusColor = (status: string) => {
-    switch (status) {
-        case "Available": return "bg-green-500";
-        case "Moderate": return "bg-yellow-500";
-        case "Busy": return "bg-orange-500";
-        case "Almost Full": return "bg-red-500";
-        default: return "bg-gray-500";
-    }
+    if (status.includes("Available")) return "bg-green-500";
+    if (status.includes("Moderate")) return "bg-yellow-500";
+    if (status.includes("Busy")) return "bg-orange-500";
+    return "bg-red-500"; // Almost Full
 }
 
 const getStatusFromOccupancy = (occupancy: number) => {
@@ -46,13 +44,12 @@ export type Resource = {
     name: string;
     type: string;
     occupancy: number;
-    status: string;
     updatedAt: Date;
 };
 
 function ResourcesClient() {
     const { searchQuery } = useSearch();
-    const [resources, setResources] = useState<Resource[]>(initialResources.map(r => ({...r, id: r.id.toString()})));
+    const [resources, setResources] = useState(initialResources.map(r => ({...r, id: r.id.toString()})));
     const [editingResource, setEditingResource] = useState<Resource | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [time, setTime] = useState(new Date());
@@ -74,14 +71,13 @@ function ResourcesClient() {
     const handleSaveResource = (resourceData: Omit<Resource, 'id' | 'status' | 'updatedAt'>) => {
         if (editingResource) {
             // Edit existing resource
-            setResources(resources.map(r => r.id === editingResource.id ? { ...editingResource, ...resourceData, status: getStatusFromOccupancy(resourceData.occupancy), updatedAt: new Date() } : r));
+            setResources(resources.map(r => r.id === editingResource.id ? { ...editingResource, ...resourceData, updatedAt: new Date() } : r));
             toast({ title: "Resource Updated", description: `${resourceData.name} has been updated.` });
         } else {
             // Add new resource
             const newResource: Resource = {
                 id: (resources.length + 1).toString(),
                 ...resourceData,
-                status: getStatusFromOccupancy(resourceData.occupancy),
                 updatedAt: new Date(),
             };
             setResources([newResource, ...resources]);
@@ -123,58 +119,61 @@ function ResourcesClient() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {filteredResources.map((resource) => (
-                    <Card key={resource.id} className="flex flex-col">
-                        <CardHeader>
-                            <div className="flex justify-between items-start">
-                                <CardTitle className="font-headline text-lg">{resource.name}</CardTitle>
-                                <Badge variant="secondary">{resource.type}</Badge>
-                            </div>
-                        </CardHeader>
-                        <CardContent className="flex-grow space-y-4">
-                            <div className="flex items-center gap-2">
-                                <div className={`w-3 h-3 rounded-full ${getStatusColor(resource.status)}`}/>
-                                <span className="text-sm font-medium">{resource.status}</span>
-                            </div>
-                            <div>
-                                <div className="flex justify-between text-sm text-muted-foreground mb-1">
-                                    <span>Occupancy</span>
-                                    <span>{resource.occupancy}%</span>
+                {filteredResources.map((resource) => {
+                    const status = getStatusFromOccupancy(resource.occupancy);
+                    return (
+                        <Card key={resource.id} className="flex flex-col">
+                            <CardHeader>
+                                <div className="flex justify-between items-start">
+                                    <CardTitle className="font-headline text-lg">{resource.name}</CardTitle>
+                                    <Badge variant="secondary">{resource.type}</Badge>
                                 </div>
-                                <Progress value={resource.occupancy} />
-                            </div>
-                        </CardContent>
-                        <CardFooter className="flex justify-between">
-                            <p className="text-xs text-muted-foreground">
-                                Last updated {formatDistanceToNow(resource.updatedAt, { addSuffix: true })}
-                            </p>
-                            <div className="flex items-center gap-2">
-                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(resource)}>
-                                    <Pencil className="h-4 w-4" />
-                                </Button>
-                                <AlertDialog>
-                                    <AlertDialogTrigger asChild>
-                                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                                            <Trash2 className="h-4 w-4" />
-                                        </Button>
-                                    </AlertDialogTrigger>
-                                    <AlertDialogContent>
-                                        <AlertDialogHeader>
-                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                            <AlertDialogDescription>
-                                                This action cannot be undone. This will permanently delete the resource.
-                                            </AlertDialogDescription>
-                                        </AlertDialogHeader>
-                                        <AlertDialogFooter>
-                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                            <AlertDialogAction onClick={() => handleDeleteResource(resource.id)}>Delete</AlertDialogAction>
-                                        </AlertDialogFooter>
-                                    </AlertDialogContent>
-                                </AlertDialog>
-                            </div>
-                        </CardFooter>
-                    </Card>
-                ))}
+                            </CardHeader>
+                            <CardContent className="flex-grow space-y-4">
+                                <div className="flex items-center gap-2">
+                                    <div className={`w-3 h-3 rounded-full ${getStatusColor(status)}`}/>
+                                    <span className="text-sm font-medium">{status}</span>
+                                </div>
+                                <div>
+                                    <div className="flex justify-between text-sm text-muted-foreground mb-1">
+                                        <span>Occupancy</span>
+                                        <span>{resource.occupancy}%</span>
+                                    </div>
+                                    <Progress value={resource.occupancy} />
+                                </div>
+                            </CardContent>
+                            <CardFooter className="flex justify-between">
+                                <p className="text-xs text-muted-foreground">
+                                    Last updated {formatDistanceToNow(resource.updatedAt, { addSuffix: true })}
+                                </p>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(resource)}>
+                                        <Pencil className="h-4 w-4" />
+                                    </Button>
+                                    <AlertDialog>
+                                        <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                                <Trash2 className="h-4 w-4" />
+                                            </Button>
+                                        </AlertDialogTrigger>
+                                        <AlertDialogContent>
+                                            <AlertDialogHeader>
+                                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                <AlertDialogDescription>
+                                                    This action cannot be undone. This will permanently delete the resource.
+                                                </AlertDialogDescription>
+                                            </AlertDialogHeader>
+                                            <AlertDialogFooter>
+                                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                <AlertDialogAction onClick={() => handleDeleteResource(resource.id)}>Delete</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                        </AlertDialogContent>
+                                    </AlertDialog>
+                                </div>
+                            </CardFooter>
+                        </Card>
+                    );
+                })}
             </div>
 
             <ResourceDialog 
