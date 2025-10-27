@@ -137,36 +137,34 @@ export default function NavigationPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="relative aspect-[4/3] w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/mapbg/800/600')"}}>
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10">
+              <div className="relative aspect-video w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/campusmap/1200/675')"}} data-ai-hint="map background">
+                <div className="absolute inset-0 bg-black/30" />
+                <div className="relative z-10 text-white">
                     {locationError ? (
-                        <Alert variant="destructive" className="bg-background/80">
+                        <Alert variant="destructive" className="bg-background/80 max-w-sm mx-auto">
                           <AlertTitle>Location Error</AlertTitle>
                           <AlertDescription>
                             {locationError}
                           </AlertDescription>
                         </Alert>
                     ) : location ? (
-                      <div className="space-y-4 text-white">
+                      <div className="flex flex-col items-center justify-center space-y-4">
                         <div className="relative flex items-center justify-center">
-                            <div className="absolute h-8 w-8 bg-primary/50 rounded-full animate-ping" />
-                            <LocateFixed className="h-8 w-8 text-primary-foreground" />
+                            <div className="absolute h-8 w-8 bg-blue-500/50 rounded-full animate-ping" />
+                            <LocateFixed className="h-8 w-8 text-white" />
                         </div>
-                        <h3 className="text-2xl font-semibold">Location Found</h3>
-                        <div className="text-lg backdrop-blur-sm bg-black/30 p-4 rounded-lg grid grid-cols-2 gap-x-6 gap-y-2 text-left">
-                            <span className="font-medium">Latitude:</span>
-                            <code className="text-base">{location.latitude.toFixed(6)}</code>
-                            <span className="font-medium">Longitude:</span>
-                            <code className="text-base">{location.longitude.toFixed(6)}</code>
+                        <div className="backdrop-blur-sm bg-black/50 p-3 rounded-lg text-center">
+                          <h3 className="text-lg font-semibold">Your Current Location</h3>
+                          <div className="text-sm mt-1">
+                              <code className="text-base">{location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}</code>
+                          </div>
                         </div>
-                        <p className="text-xs text-white/70 pt-4">Your location is being updated in real-time.</p>
                       </div>
                     ) : (
-                      <div className="space-y-2 text-white">
-                        <LocateFixed className="h-12 w-12 text-muted-foreground animate-pulse" />
-                        <p className="text-white/80">Acquiring your location...</p>
-                        <p className="text-xs text-white/60">Please allow location access.</p>
+                      <div className="space-y-2 text-white/90">
+                        <LocateFixed className="h-12 w-12 text-white/80 animate-pulse mx-auto" />
+                        <p>Acquiring your location...</p>
+                        <p className="text-xs text-white/70">Please allow location access if prompted.</p>
                       </div>
                     )}
                 </div>
