@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -61,9 +62,10 @@ const sampleIdeas: ProjectIdea[] = [
              { id: 1, name: "You", avatar: "https://picsum.photos/seed/user1/40/40" },
         ]
     }
-]
+];
 
-export function ProjectIdeasSection() {
+
+function ProjectIdeasClient() {
     const [ideas, setIdeas] = useState<ProjectIdea[]>(sampleIdeas);
     const [editingIdea, setEditingIdea] = useState<ProjectIdea | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -121,7 +123,7 @@ export function ProjectIdeasSection() {
     };
 
     return (
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
+        <>
             <div className="lg:col-span-1">
                 <Card>
                     <CardHeader>
@@ -222,6 +224,15 @@ export function ProjectIdeasSection() {
                 onSave={handleSaveIdea}
                 projectIdea={editingIdea}
             />
+        </>
+    );
+}
+
+export function ProjectIdeasSection() {
+    return (
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+            <ProjectIdeasClient />
         </div>
     );
 }
+
