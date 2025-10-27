@@ -58,10 +58,10 @@ export function AppSidebar() {
         <Button variant="ghost" className="h-auto p-0" onClick={toggleSidebar}>
           <div className="flex items-center justify-center p-2 group-data-[collapsible=icon]:w-9 group-data-[collapsible=icon]:h-9">
             <span className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">
-              UniVerse
+              <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
             </span>
              <span className="text-lg font-bold font-headline hidden group-data-[collapsible=icon]:block">
-              UV
+              <span className="text-red-600">U</span><span className="text-red-600">V</span>
             </span>
           </div>
         </Button>
