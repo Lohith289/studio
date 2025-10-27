@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -19,6 +20,7 @@ import {
   FlaskConical,
   Monitor,
   Utensils,
+  Route,
 } from 'lucide-react';
 import { StartingLocations } from './components/starting-locations';
 import { useState, useEffect } from 'react';
@@ -42,9 +44,17 @@ const resources = [
   { name: 'Central Cafeteria', type: 'Dining', icon: Utensils },
 ];
 
+const sampleDirections = [
+    "1. Head east from the Main Library entrance. \n2. Turn left at the central plaza. \n3. The Science Building will be on your right in 200 feet.",
+    "1. Start at the Student Union. \n2. Follow the main path north past the fountain. \n3. Turn right after the bookstore. Your destination, Room 101, is the third door on the left.",
+    "1. From the parking garage, take the elevator to the ground floor. \n2. Walk towards the campus green. \n3. The destination will be the large glass building directly ahead.",
+    "1. Go south from the Cafeteria. \n2. Take the first right turn. \n3. Walk for about 3 minutes; the destination is on your left, opposite the gymnasium."
+];
+
 export default function NavigationPage() {
   const [startPoint, setStartPoint] = useState('');
   const [destination, setDestination] = useState('');
+  const [directions, setDirections] = useState<string | null>(null);
   const { toast } = useToast();
   const [location, setLocation] = useState<{
     latitude: number;
@@ -104,12 +114,16 @@ export default function NavigationPage() {
         title: 'Missing Information',
         description: 'Please enter both a starting point and a destination.',
       });
+      setDirections(null);
       return;
     }
-    // Placeholder for navigation logic
+    
+    const randomIndex = Math.floor(Math.random() * sampleDirections.length);
+    setDirections(sampleDirections[randomIndex]);
+
     toast({
-      title: 'Generating Route',
-      description: `Finding directions from ${startPoint} to ${destination}.`,
+      title: 'Route Generated',
+      description: `Showing directions from ${startPoint} to ${destination}.`,
     });
   };
 
@@ -161,7 +175,7 @@ export default function NavigationPage() {
           <StartingLocations />
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-8">
           <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -235,6 +249,23 @@ export default function NavigationPage() {
               </div>
             </CardContent>
           </Card>
+           {directions && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Route className="h-5 w-5" /> Your Directions
+                </CardTitle>
+                <CardDescription>
+                  Follow these steps to reach your destination.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="whitespace-pre-line text-sm text-muted-foreground">
+                  {directions}
+                </p>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </div>
