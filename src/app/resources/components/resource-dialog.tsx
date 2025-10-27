@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 type ResourceDialogProps = {
     isOpen: boolean;
     onOpenChange: (isOpen: boolean) => void;
-    onSave: (resource: Omit<Resource, 'id' | 'status'>) => void;
+    onSave: (resource: Omit<Resource, 'id' | 'status' | 'updatedAt'>) => void;
     resource: Resource | null;
 }
 

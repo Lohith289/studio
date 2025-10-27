@@ -6,22 +6,23 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Search, Building, Library, FlaskConical, Monitor, Utensils, Plus, Pencil, Trash2 } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ResourceDialog } from "./components/resource-dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { useSearch } from "@/context/SearchProvider";
+import { formatDistanceToNow } from 'date-fns';
 
 const initialResources = [
-  { id: "1", name: "Main Library", type: "Library", icon: Library, occupancy: 78, status: "Busy" },
-  { id: "2", name: "Science Building - Comp Lab 1", type: "Computer Lab", icon: Monitor, occupancy: 92, status: "Almost Full" },
-  { id: "3", name: "Student Union", type: "Student Center", icon: Building, occupancy: 45, status: "Moderate" },
-  { id: "4", name: "Chemistry Lab 3B", type: "Lab", icon: FlaskConical, occupancy: 25, status: "Available" },
-  { id: "5", name: "Central Cafeteria", type: "Dining", icon: Utensils, occupancy: 60, status: "Busy" },
-  { id: "6", name: "Quiet Study Area - 3rd Floor", type: "Study Space", icon: Library, occupancy: 15, status: "Available" },
-  { id: "7", name: "Engineering Building - Mac Lab", type: "Computer Lab", icon: Monitor, occupancy: 85, status: "Busy" },
-  { id: "8", name: "South Dining Hall", type: "Dining", icon: Utensils, occupancy: 33, status: "Moderate" },
+  { id: "1", name: "Main Library", type: "Library", icon: Library, occupancy: 78, status: "Busy", updatedAt: new Date(Date.now() - 2 * 60 * 1000) },
+  { id: "2", name: "Science Building - Comp Lab 1", type: "Computer Lab", icon: Monitor, occupancy: 92, status: "Almost Full", updatedAt: new Date(Date.now() - 5 * 60 * 1000) },
+  { id: "3", name: "Student Union", type: "Student Center", icon: Building, occupancy: 45, status: "Moderate", updatedAt: new Date(Date.now() - 10 * 60 * 1000) },
+  { id: "4", name: "Chemistry Lab 3B", type: "Lab", icon: FlaskConical, occupancy: 25, status: "Available", updatedAt: new Date(Date.now() - 1 * 60 * 1000) },
+  { id: "5", name: "Central Cafeteria", type: "Dining", icon: Utensils, occupancy: 60, status: "Busy", updatedAt: new Date(Date.now() - 3 * 60 * 1000) },
+  { id: "6", name: "Quiet Study Area - 3rd Floor", type: "Study Space", icon: Library, occupancy: 15, status: "Available", updatedAt: new Date(Date.now() - 8 * 60 * 1000) },
+  { id: "7", name: "Engineering Building - Mac Lab", type: "Computer Lab", icon: Monitor, occupancy: 85, status: "Busy", updatedAt: new Date(Date.now() - 4 * 60 * 1000) },
+  { id: "8", name: "South Dining Hall", type: "Dining", icon: Utensils, occupancy: 33, status: "Moderate", updatedAt: new Date(Date.now() - 12 * 60 * 1000) },
 ];
 
 const getStatusColor = (status: string) => {
@@ -56,6 +57,7 @@ export type Resource = {
     type: string;
     occupancy: number;
     status: string;
+    updatedAt: Date;
 };
 
 
@@ -64,7 +66,13 @@ export default function ResourcesPage() {
     const [resources, setResources] = useState<Resource[]>(initialResources.map(r => ({...r, id: r.id.toString()})));
     const [editingResource, setEditingResource] = useState<Resource | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [time, setTime] = useState(new Date());
     const { toast } = useToast();
+
+    useEffect(() => {
+        const timer = setInterval(() => setTime(new Date()), 60 * 1000); // Update time every minute
+        return () => clearInterval(timer);
+    }, []);
 
     const filteredResources = useMemo(() => {
         if (!searchQuery) return resources;
@@ -74,10 +82,10 @@ export default function ResourcesPage() {
         );
     }, [searchQuery, resources]);
 
-    const handleSaveResource = (resourceData: Omit<Resource, 'id' | 'status'>) => {
+    const handleSaveResource = (resourceData: Omit<Resource, 'id' | 'status' | 'updatedAt'>) => {
         if (editingResource) {
             // Edit existing resource
-            setResources(resources.map(r => r.id === editingResource.id ? { ...editingResource, ...resourceData, status: getStatusFromOccupancy(resourceData.occupancy) } : r));
+            setResources(resources.map(r => r.id === editingResource.id ? { ...editingResource, ...resourceData, status: getStatusFromOccupancy(resourceData.occupancy), updatedAt: new Date() } : r));
             toast({ title: "Resource Updated", description: `${resourceData.name} has been updated.` });
         } else {
             // Add new resource
@@ -85,6 +93,7 @@ export default function ResourcesPage() {
                 id: (resources.length + 1).toString(),
                 ...resourceData,
                 status: getStatusFromOccupancy(resourceData.occupancy),
+                updatedAt: new Date(),
             };
             setResources([newResource, ...resources]);
             toast({ title: "Resource Added", description: `${newResource.name} has been added.` });
@@ -147,7 +156,9 @@ export default function ResourcesPage() {
                             </div>
                         </CardContent>
                         <CardFooter className="flex justify-between">
-                            <p className="text-xs text-muted-foreground">Last updated 2 minutes ago</p>
+                            <p className="text-xs text-muted-foreground">
+                                Last updated {formatDistanceToNow(resource.updatedAt, { addSuffix: true })}
+                            </p>
                             <div className="flex items-center gap-2">
                                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(resource)}>
                                     <Pencil className="h-4 w-4" />
