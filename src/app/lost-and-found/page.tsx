@@ -24,6 +24,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Upload, Package, PackageCheck } from 'lucide-react';
 import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
 
 type LostAndFoundItem = {
   id: number;
@@ -261,3 +262,5 @@ export default function LostAndFoundPage() {
     </div>
   );
 }
+
+    
