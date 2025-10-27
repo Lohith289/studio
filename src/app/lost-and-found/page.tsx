@@ -22,10 +22,11 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Upload, Package, PackageCheck } from 'lucide-react';
+import { Upload, Package, PackageCheck, Phone, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import { Phone } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+
 
 type LostAndFoundItem = {
   id: number;
@@ -106,6 +107,14 @@ export default function LostAndFoundPage() {
       return item;
     }));
   };
+  
+  const handleDeleteItem = (itemId: number) => {
+    setItems(items.filter(item => item.id !== itemId));
+    toast({
+        title: 'Item Deleted',
+        description: 'The report has been successfully deleted.',
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,7 +131,7 @@ export default function LostAndFoundPage() {
     // Simulate form submission
     setTimeout(() => {
       const newItem: LostAndFoundItem = {
-        id: items.length + 1,
+        id: items.length > 0 ? Math.max(...items.map(i => i.id)) + 1 : 1,
         name: itemName,
         description,
         location,
@@ -285,9 +294,30 @@ export default function LostAndFoundPage() {
                     <p className="flex-shrink-0">
                       Reported: {item.reportedAt.toLocaleDateString()}
                     </p>
-                    <Button variant="outline" size="sm" onClick={() => handleStatusChange(item.id)}>
-                      {item.status === 'Lost' ? 'Mark as Found' : 'Mark as Lost'}
-                    </Button>
+                    <div className="flex items-center gap-1">
+                        <Button variant="outline" size="sm" onClick={() => handleStatusChange(item.id)}>
+                        {item.status === 'Lost' ? 'Mark as Found' : 'Mark as Lost'}
+                        </Button>
+                        <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                    <Trash2 className="h-4 w-4" />
+                                </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        This action cannot be undone. This will permanently delete this item report.
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleDeleteItem(item.id)}>Delete</AlertDialogAction>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
+                    </div>
                 </CardFooter>
               </Card>
             ))}
