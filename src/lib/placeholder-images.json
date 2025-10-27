@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "campus-map",
+      "description": "A stylized map of the university campus.",
+      "imageUrl": "https://images.unsplash.com/photo-1746080730571-172cf48cc80e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYW1wdXMlMjBtYXB8ZW58MHx8fHwxNzYxNDU3OTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "campus map"
+    },
+    {
+      "id": "event-music-festival",
+      "description": "Students enjoying an outdoor music festival on campus.",
+      "imageUrl": "https://images.unsplash.com/photo-1582711012124-a56cf82307a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtdXNpYyUyMGZlc3RpdmFsfGVufDB8fHx8MTc2MTUyMDA1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music festival"
+    },
+    {
+      "id": "event-tech-workshop",
+      "description": "Students collaborating in a technology workshop.",
+      "imageUrl": "https://images.unsplash.com/photo-1730860466033-3d891e5bcafd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0ZWNoJTIwd29ya3Nob3B8ZW58MHx8fHwxNzYxNDgzNDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tech workshop"
+    },
+    {
+      "id": "event-art-exhibition",
+      "description": "An art exhibition held in a campus gallery.",
+      "imageUrl": "https://images.unsplash.com/photo-1563000215-e31a8ddcb2d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnQlMjBleGhpYml0aW9ufGVufDB8fHx8MTc2MTQ3OTE1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "art exhibition"
+    },
+    {
+      "id": "dashboard-navigation",
+      "description": "A person looking at a map on their phone.",
+      "imageUrl": "https://images.unsplash.com/photo-1731082154898-2e63df0f2a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwaG9uZSUyMG1hcHxlbnwwfHx8fDE3NjE1MzMyNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "phone map"
+    },
+    {
+      "id": "dashboard-resources",
+      "description": "A modern library interior.",
+      "imageUrl": "https://images.unsplash.com/photo-1568667256549-094345857637?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaWJyYXJ5JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYxNDcwMDEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "library interior"
+    },
+    {
+      "id": "dashboard-events",
+      "description": "A crowd at a campus event.",
+      "imageUrl": "https://images.unsplash.com/photo-1758850891011-1089de343ec6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYW1wdXMlMjBldmVudHxlbnwwfHx8fDE3NjE1NjgyNDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "campus event"
+    }
+  ]
 }

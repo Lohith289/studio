@@ -1,0 +1,88 @@
+'use client';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import {
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+} from '@/components/ui/sidebar';
+import { Logo } from '@/components/logo';
+import {
+  LayoutGrid,
+  Map,
+  Shield,
+  Search,
+  MessageSquare,
+  Calendar,
+  Star,
+  LifeBuoy,
+  Settings,
+} from 'lucide-react';
+
+const menuItems = [
+  { href: '/', label: 'Dashboard', icon: LayoutGrid },
+  { href: '/navigation', label: 'Navigation', icon: Map },
+  { href: '/safety', label: 'Safety Alerts', icon: Shield },
+  { href: '/resources', label: 'Resource Locator', icon: Search },
+  { href: '/communication', label: 'Communication', icon: MessageSquare },
+  { href: '/events', label: 'Events', icon: Calendar },
+  { href: '/feedback', label: 'Feedback', icon: Star },
+];
+
+export function AppSidebar() {
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    return href === '/' ? pathname === '/' : pathname.startsWith(href);
+  };
+
+  return (
+    <>
+      <SidebarHeader>
+        <div className="flex items-center gap-2">
+          <Logo className="text-primary" />
+          <span className="text-lg font-semibold font-headline">
+            CampusConnect
+          </span>
+        </div>
+      </SidebarHeader>
+      <SidebarContent className="p-2">
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={isActive(item.href)}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter className="p-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip="Help">
+              <LifeBuoy />
+              <span>Help</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip="Settings">
+              <Settings />
+              <span>Settings</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </>
+  );
+}
