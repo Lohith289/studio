@@ -20,6 +20,7 @@ import {
   LifeBuoy,
   Settings,
   Lightbulb,
+  Sparkles,
 } from 'lucide-react';
 
 const menuItems = [
@@ -29,6 +30,7 @@ const menuItems = [
   { href: '/resources', label: 'Resource Locator', icon: Search },
   { href: '/communication', label: 'Communication', icon: MessageSquare },
   { href: '/projects', label: 'Projects', icon: Lightbulb },
+  { href: '/ai-chatbot', label: 'AI Chat', icon: Sparkles },
 ];
 
 const footerMenuItems = [

@@ -11,6 +11,7 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { Header } from '@/components/header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { SearchProvider } from '@/context/SearchProvider';
+import { ChatbotFAB } from '@/components/chatbot-fab';
 
 export const metadata: Metadata = {
   title: 'UniVerse',
@@ -56,6 +57,7 @@ export default function RootLayout({
               <SidebarInset>
                 <Header />
                 <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+                <ChatbotFAB />
               </SidebarInset>
             </SidebarProvider>
           </SearchProvider>
