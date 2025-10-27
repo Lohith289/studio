@@ -127,6 +127,20 @@ export default function NavigationPage() {
     });
   };
 
+  const handleStartPointChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setStartPoint(e.target.value);
+    if (directions) {
+        setDirections(null);
+    }
+  };
+
+  const handleDestinationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setDestination(e.target.value);
+    if (directions) {
+        setDirections(null);
+    }
+  };
+
   return (
     <div className="space-y-8">
       <div>
@@ -152,7 +166,7 @@ export default function NavigationPage() {
                   id="start"
                   placeholder="e.g., Main Library"
                   value={startPoint}
-                  onChange={(e) => setStartPoint(e.target.value)}
+                  onChange={handleStartPointChange}
                   suppressHydrationWarning={true}
                 />
               </div>
@@ -162,7 +176,7 @@ export default function NavigationPage() {
                   id="destination"
                   placeholder="e.g., Science Building, Room 101"
                   value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
+                  onChange={handleDestinationChange}
                   suppressHydrationWarning={true}
                 />
               </div>
