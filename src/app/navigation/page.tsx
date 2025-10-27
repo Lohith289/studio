@@ -10,12 +10,37 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Map, Pin, LocateFixed } from 'lucide-react';
+import {
+  Map,
+  Pin,
+  LocateFixed,
+  Building,
+  Library,
+  FlaskConical,
+  Monitor,
+  Utensils,
+} from 'lucide-react';
 import { StartingLocations } from './components/starting-locations';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import Image from 'next/image';
+
+const resources = [
+  {
+    name: 'Main Library',
+    type: 'Library',
+    icon: Library,
+  },
+  {
+    name: 'Science Building - Comp Lab 1',
+    type: 'Computer Lab',
+    icon: Monitor,
+  },
+  { name: 'Student Union', type: 'Student Center', icon: Building },
+  { name: 'Chemistry Lab 3B', type: 'Lab', icon: FlaskConical },
+  { name: 'Central Cafeteria', type: 'Dining', icon: Utensils },
+];
 
 export default function NavigationPage() {
   const [startPoint, setStartPoint] = useState('');
@@ -64,13 +89,12 @@ export default function NavigationPage() {
     };
 
     navigator.geolocation.getCurrentPosition(success, error);
-    
+
     // Watch for location changes
     const watcher = navigator.geolocation.watchPosition(success, error);
 
     // Cleanup watcher on component unmount
     return () => navigator.geolocation.clearWatch(watcher);
-
   }, [toast, isClient]);
 
   const handleGetDirections = () => {
@@ -88,10 +112,6 @@ export default function NavigationPage() {
       description: `Finding directions from ${startPoint} to ${destination}.`,
     });
   };
-
-  const locationImageSeed = location 
-    ? `${location.latitude.toFixed(2)}${location.longitude.toFixed(2)}`.replace(/[\.-]/g, '')
-    : 'default';
 
   return (
     <div className="space-y-8">
@@ -151,35 +171,55 @@ export default function NavigationPage() {
             <CardContent>
               <div className="relative aspect-video w-full rounded-lg border bg-muted flex flex-col items-center justify-center p-4 text-center">
                 {!isClient ? (
-                   <div className="space-y-2 text-muted-foreground">
+                  <div className="space-y-2 text-muted-foreground">
                     <LocateFixed className="h-12 w-12 text-muted-foreground/80 animate-pulse mx-auto" />
                     <p>Loading Map...</p>
                   </div>
                 ) : locationError ? (
-                  <Alert variant="destructive" className="bg-background/80 max-w-sm mx-auto">
+                  <Alert
+                    variant="destructive"
+                    className="bg-background/80 max-w-sm mx-auto"
+                  >
                     <AlertTitle>Location Error</AlertTitle>
                     <AlertDescription>{locationError}</AlertDescription>
                   </Alert>
                 ) : location ? (
                   <>
-                    <Image 
-                      src={`https://picsum.photos/seed/${locationImageSeed}/1200/675`}
-                      alt="A visual representation of the current location"
+                    <Image
+                      src="https://picsum.photos/seed/campusmap/1200/675"
+                      alt="A visual representation of the campus map"
                       fill
                       className="object-cover"
-                      data-ai-hint="location landscape"
+                      data-ai-hint="map abstract"
                     />
-                    <div className="absolute inset-0 bg-black/30" />
-                    <div className="relative z-10 flex flex-col items-center justify-center space-y-4 text-white">
-                      <div className="relative flex items-center justify-center">
-                          <div className="absolute h-8 w-8 bg-blue-500/50 rounded-full animate-ping" />
-                          <LocateFixed className="h-8 w-8 text-white" />
-                      </div>
-                      <div className="backdrop-blur-sm bg-black/50 p-3 rounded-lg text-center">
-                        <h3 className="text-lg font-semibold">Your Current Location</h3>
+                    <div className="absolute inset-0 bg-black/50" />
+                    <div className="relative z-10 flex h-full w-full flex-col justify-between p-4 text-white">
+                      <div className="backdrop-blur-sm bg-black/50 p-3 rounded-lg text-center self-start w-full max-w-xs">
+                        <h3 className="text-lg font-semibold flex items-center justify-center gap-2">
+                          <LocateFixed className="h-5 w-5" /> Your Location
+                        </h3>
                         <div className="text-sm mt-1">
-                            <code className="text-base">{location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}</code>
+                          <code className="text-base">
+                            {location.latitude.toFixed(4)},{' '}
+                            {location.longitude.toFixed(4)}
+                          </code>
                         </div>
+                      </div>
+                      <div className="backdrop-blur-sm bg-black/50 p-4 rounded-lg">
+                        <h4 className="text-md font-semibold mb-2">
+                          Nearby Resources
+                        </h4>
+                        <ul className="space-y-2 text-left">
+                          {resources.map((resource, index) => (
+                            <li
+                              key={index}
+                              className="flex items-center gap-3 text-sm"
+                            >
+                              <resource.icon className="h-5 w-5 text-accent" />
+                              <span>{resource.name}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   </>
@@ -187,7 +227,9 @@ export default function NavigationPage() {
                   <div className="space-y-2 text-muted-foreground">
                     <LocateFixed className="h-12 w-12 text-muted-foreground/80 animate-pulse mx-auto" />
                     <p>Acquiring your location...</p>
-                    <p className="text-xs text-muted-foreground/70">Please allow location access if prompted.</p>
+                    <p className="text-xs text-muted-foreground/70">
+                      Please allow location access if prompted.
+                    </p>
                   </div>
                 )}
               </div>
