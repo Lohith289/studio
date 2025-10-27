@@ -10,17 +10,17 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <path
-        d="M8 8H24V16C24 20.4183 20.4183 24 16 24C11.5817 24 8 20.4183 8 16V8Z"
+      <circle
+        cx="16"
+        cy="16"
+        r="12"
         className="stroke-primary"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeWidth="2"
       />
       <path
-        d="M12 10L16 18L20 10"
-        className="stroke-primary"
-        strokeWidth="3"
+        d="M16 10L19 19L16 22L13 19L16 10Z"
+        className="stroke-primary fill-primary/20"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
