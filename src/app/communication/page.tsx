@@ -7,10 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useToast } from "@/hooks/use-toast";
 import { useSearch } from "@/context/SearchProvider";
-import { Bell, MessageCircle, Users, Send } from "lucide-react";
-import { useState, useMemo, useRef, useEffect } from "react";
+import { Bell, MessageCircle, Send, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const announcements = [
     { title: "Campus-wide WiFi Upgrade", date: "2024-10-26", sender: "IT Services", content: "We are pleased to announce a campus-wide WiFi upgrade starting next week..." },
@@ -68,7 +68,7 @@ const initialMessages: Message[] = [
 ];
 
 export default function CommunicationPage() {
-    const { toast } = useToast();
+    const router = useRouter();
     const { searchQuery } = useSearch();
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [selectedChat, setSelectedChat] = useState<Message | null>(null);
@@ -82,10 +82,7 @@ export default function CommunicationPage() {
     }, [selectedChat?.chatHistory]);
 
     const handleCreateGroup = () => {
-        toast({
-            title: "Feature not available",
-            description: "Creating new groups is coming soon!",
-        });
+        router.push('/projects');
     }
 
     const filteredMessages = useMemo(() => {
@@ -234,13 +231,15 @@ export default function CommunicationPage() {
                      <Card>
                         <CardHeader>
                             <CardTitle>Collaboration Groups</CardTitle>
-                            <CardDescription>You have no active groups. Create one to get started.</CardDescription>
+                            <CardDescription>
+                                Find project groups or create your own to collaborate with others.
+                            </CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-col items-center justify-center text-center py-16">
                             <Users className="h-16 w-16 text-muted-foreground mb-4"/>
-                            <h3 className="text-xl font-semibold">No Groups Yet</h3>
-                            <p className="text-muted-foreground">Create or join a group to collaborate on projects.</p>
-                            <Button className="mt-4" onClick={handleCreateGroup}>Create New Group</Button>
+                            <h3 className="text-xl font-semibold">Join or Create a Group</h3>
+                            <p className="text-muted-foreground">Collaborate on projects by heading to the Projects page.</p>
+                            <Button className="mt-4" onClick={handleCreateGroup}>Go to Projects</Button>
                         </CardContent>
                     </Card>
                 </TabsContent>
