@@ -11,8 +11,8 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { Header } from '@/components/header';
 
 export const metadata: Metadata = {
-  title: 'CampusConnect',
-  description: 'An intelligent campus assistant.',
+  title: 'UniVerse',
+  description: 'The Smart Campus App',
 };
 
 export default function RootLayout({

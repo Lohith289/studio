@@ -45,7 +45,7 @@ export function AppSidebar() {
         <div className="flex items-center gap-2">
           <Logo className="text-primary" />
           <span className="text-lg font-semibold font-headline">
-            CampusConnect
+            <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
           </span>
         </div>
       </SidebarHeader>

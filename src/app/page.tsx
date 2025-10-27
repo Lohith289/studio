@@ -52,7 +52,7 @@ export default function Dashboard() {
     <div className="space-y-8">
       <section>
         <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary">
-          Welcome to CampusConnect
+          Welcome to <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
         </h1>
         <p className="mt-2 text-muted-foreground">
           Your intelligent assistant for a smarter, safer, and more connected campus experience.
