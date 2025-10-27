@@ -8,9 +8,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Lightbulb, Plus } from "lucide-react";
+import { Lightbulb, Plus, Pencil } from "lucide-react";
+import { ProjectIdeaDialog } from "./project-idea-dialog";
 
-type ProjectIdea = {
+export type ProjectIdea = {
     id: number;
     title: string;
     description: string;
@@ -40,40 +41,36 @@ const sampleIdeas: ProjectIdea[] = [
 
 export function ProjectIdeasSection() {
     const [ideas, setIdeas] = useState<ProjectIdea[]>(sampleIdeas);
-    const [newIdea, setNewIdea] = useState({ title: '', description: '', skills: '' });
-    const [submitting, setSubmitting] = useState(false);
+    const [editingIdea, setEditingIdea] = useState<ProjectIdea | null>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { toast } = useToast();
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!newIdea.title.trim() || !newIdea.description.trim()) {
-            toast({
-                variant: "destructive",
-                title: "Error",
-                description: "Please fill out the title and description.",
-            });
-            return;
-        }
-
-        setSubmitting(true);
-        setTimeout(() => { // Simulate network request
+    
+    const handleSaveIdea = (ideaData: Omit<ProjectIdea, 'id'>) => {
+        if (editingIdea) {
+            // Edit existing idea
+            setIdeas(ideas.map(i => i.id === editingIdea.id ? { ...editingIdea, ...ideaData } : i));
+            toast({ title: "Project Idea Updated", description: `"${ideaData.title}" has been updated.` });
+        } else {
+            // Add new idea
             const newProject: ProjectIdea = {
-                id: ideas.length + 1,
-                ...newIdea
+                id: ideas.length > 0 ? Math.max(...ideas.map(i => i.id)) + 1 : 1,
+                ...ideaData
             };
-            setIdeas(prev => [newProject, ...prev]);
-            setNewIdea({ title: '', description: '', skills: '' });
-            setSubmitting(false);
-            toast({
-                title: "Idea Posted!",
-                description: "Your project idea has been shared with the community.",
-            });
-        }, 500);
+            setIdeas([newProject, ...ideas]);
+            toast({ title: "Idea Posted!", description: "Your project idea has been shared with the community." });
+        }
+        setIsDialogOpen(false);
+        setEditingIdea(null);
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { id, value } = e.target;
-        setNewIdea(prev => ({ ...prev, [id]: value }));
+    const handleAddNew = () => {
+        setEditingIdea(null);
+        setIsDialogOpen(true);
+    };
+
+    const handleEdit = (idea: ProjectIdea) => {
+        setEditingIdea(idea);
+        setIsDialogOpen(true);
     };
 
     return (
@@ -81,33 +78,17 @@ export function ProjectIdeasSection() {
             <div className="lg:col-span-1">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Post a Project Idea</CardTitle>
+                        <CardTitle>Have a Project Idea?</CardTitle>
                         <CardDescription>
-                            Share your idea and find collaborators.
+                            Share it with the community and find collaborators.
                         </CardDescription>
                     </CardHeader>
-                    <form onSubmit={handleSubmit}>
-                        <CardContent className="space-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="title">Project Title</Label>
-                                <Input id="title" placeholder="e.g., Campus Event Finder" value={newIdea.title} onChange={handleInputChange} />
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="description">Description</Label>
-                                <Textarea id="description" placeholder="Describe your project idea in detail..." value={newIdea.description} onChange={handleInputChange} rows={5} />
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="skills">Skills Needed (comma-separated)</Label>
-                                <Input id="skills" placeholder="e.g., React, Python, UI/UX Design" value={newIdea.skills} onChange={handleInputChange} />
-                            </div>
-                        </CardContent>
-                        <CardFooter>
-                            <Button type="submit" disabled={submitting} className="w-full">
-                                <Plus className="mr-2 h-4 w-4" />
-                                {submitting ? 'Posting...' : 'Post Idea'}
-                            </Button>
-                        </CardFooter>
-                    </form>
+                    <CardContent>
+                        <Button onClick={handleAddNew} className="w-full">
+                            <Plus className="mr-2 h-4 w-4" />
+                            Post Your Idea
+                        </Button>
+                    </CardContent>
                 </Card>
             </div>
 
@@ -134,13 +115,21 @@ export function ProjectIdeasSection() {
                                     ))}
                                 </div>
                             </CardContent>
-                            <CardFooter>
-                                <Button variant="outline">View Details</Button>
+                            <CardFooter className="flex justify-end">
+                                <Button variant="outline" size="sm" onClick={() => handleEdit(idea)}>
+                                    <Pencil className="mr-2 h-4 w-4" /> Edit
+                                </Button>
                             </CardFooter>
                         </Card>
                     ))
                 )}
             </div>
+            <ProjectIdeaDialog
+                isOpen={isDialogOpen}
+                onOpenChange={setIsDialogOpen}
+                onSave={handleSaveIdea}
+                projectIdea={editingIdea}
+            />
         </div>
     );
 }
