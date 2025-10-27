@@ -1,3 +1,4 @@
+
 import { ProjectIdeasSection } from "./components/project-ideas-section";
 
 export default function ProjectsPage() {

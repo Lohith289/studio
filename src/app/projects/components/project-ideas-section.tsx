@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Lightbulb, Plus, Pencil, UserMinus, UserPlus, Users, MessageSquare, Send } from "lucide-react";
 import { ProjectIdeaDialog } from "./project-idea-dialog";
@@ -13,14 +13,25 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import type { ProjectIdea, ProjectMember, ChatMessage } from "@/lib/project-data";
 import { sampleIdeas, CURRENT_USER_ID, CURRENT_USER_NAME, CURRENT_USER_AVATAR } from "@/lib/project-data";
+import { useSearch } from "@/context/SearchProvider";
 
 
 function ProjectIdeasClient() {
+    const { searchQuery } = useSearch();
     const [ideas, setIdeas] = useState<ProjectIdea[]>(sampleIdeas);
     const [editingIdea, setEditingIdea] = useState<ProjectIdea | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [chatMessages, setChatMessages] = useState<{[key: number]: string}>({});
     const { toast } = useToast();
+
+    const filteredIdeas = useMemo(() => {
+        if (!searchQuery) return ideas;
+        return ideas.filter(idea => 
+            idea.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            idea.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            idea.skills.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+    }, [searchQuery, ideas]);
     
     const handleSaveIdea = (ideaData: Omit<ProjectIdea, 'id' | 'ownerId' | 'members' | 'chat'>) => {
         if (editingIdea) {
@@ -116,16 +127,23 @@ function ProjectIdeasClient() {
             </div>
 
             <div className="lg:col-span-2 space-y-6">
-                 {ideas.length === 0 ? (
+                <div className="flex justify-end items-center mb-4">
+                    {searchQuery && (
+                        <p className="text-sm text-muted-foreground">Filtering for &quot;{searchQuery}&quot;</p>
+                    )}
+                </div>
+                 {filteredIdeas.length === 0 ? (
                     <Card className="flex flex-col items-center justify-center text-center py-16">
                         <CardContent>
                             <Lightbulb className="h-16 w-16 text-muted-foreground mb-4" />
-                            <h3 className="text-xl font-semibold">No Ideas Yet</h3>
-                            <p className="text-muted-foreground">Be the first one to post a project idea!</p>
+                            <h3 className="text-xl font-semibold">{searchQuery ? 'No Matching Ideas' : 'No Ideas Yet'}</h3>
+                            <p className="text-muted-foreground">
+                                {searchQuery ? 'Try a different search term.' : 'Be the first one to post a project idea!'}
+                            </p>
                         </CardContent>
                     </Card>
                 ) : (
-                    ideas.map(idea => {
+                    filteredIdeas.map(idea => {
                         const isOwner = idea.ownerId === CURRENT_USER_ID;
                         const isMember = idea.members.some(m => m.id === CURRENT_USER_ID);
 

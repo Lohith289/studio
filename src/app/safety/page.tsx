@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -9,7 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { AlertTriangle, Send } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useSearch } from "@/context/SearchProvider";
 
 const alerts = [
     { title: "Tornado Warning Issued for County", description: "Seek shelter immediately in the lowest level of a sturdy building. Avoid windows.", time: "15 minutes ago" },
@@ -18,11 +20,20 @@ const alerts = [
 ]
 
 export default function SafetyPage() {
+    const { searchQuery } = useSearch();
     const [concernType, setConcernType] = useState('');
     const [location, setLocation] = useState('');
     const [description, setDescription] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const { toast } = useToast();
+
+    const filteredAlerts = useMemo(() => {
+        if (!searchQuery) return alerts;
+        return alerts.filter(alert => 
+            alert.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            alert.description.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+    }, [searchQuery]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -58,17 +69,30 @@ export default function SafetyPage() {
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                 <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold font-headline">Active Alerts</h2>
-                    {alerts.map((alert, index) => (
-                        <Alert key={index} variant="destructive">
-                            <AlertTriangle className="h-4 w-4" />
-                            <AlertTitle>{alert.title}</AlertTitle>
-                            <AlertDescription>
-                                <p>{alert.description}</p>
-                                <p className="text-xs text-destructive-foreground/70 mt-2">{alert.time}</p>
-                            </AlertDescription>
-                        </Alert>
-                    ))}
+                     <div className="flex justify-between items-center">
+                        <h2 className="text-2xl font-semibold font-headline">Active Alerts</h2>
+                        {searchQuery && (
+                            <p className="text-sm text-muted-foreground">Filtering for &quot;{searchQuery}&quot;</p>
+                        )}
+                    </div>
+                    {filteredAlerts.length > 0 ? (
+                        filteredAlerts.map((alert, index) => (
+                            <Alert key={index} variant="destructive">
+                                <AlertTriangle className="h-4 w-4" />
+                                <AlertTitle>{alert.title}</AlertTitle>
+                                <AlertDescription>
+                                    <p>{alert.description}</p>
+                                    <p className="text-xs text-destructive-foreground/70 mt-2">{alert.time}</p>
+                                </AlertDescription>
+                            </Alert>
+                        ))
+                    ) : (
+                        <div className="text-center py-8 border-2 border-dashed rounded-lg">
+                            <p className="text-muted-foreground">
+                                {searchQuery ? 'No alerts match your search.' : 'No active alerts at this time.'}
+                            </p>
+                        </div>
+                    )}
                 </div>
 
                 <div>

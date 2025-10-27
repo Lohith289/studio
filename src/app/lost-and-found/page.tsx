@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -26,6 +26,7 @@ import { Upload, Package, PackageCheck, Phone, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { useSearch } from '@/context/SearchProvider';
 
 
 type LostAndFoundItem = {
@@ -74,6 +75,7 @@ const initialItems: LostAndFoundItem[] = [
 
 export default function LostAndFoundPage() {
   const { toast } = useToast();
+  const { searchQuery } = useSearch();
   const [items, setItems] = useState<LostAndFoundItem[]>(initialItems);
   const [itemName, setItemName] = useState('');
   const [description, setDescription] = useState('');
@@ -87,6 +89,16 @@ export default function LostAndFoundPage() {
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const filteredItems = useMemo(() => {
+    if (!searchQuery) return items;
+    return items.filter(item => 
+        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.location.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [searchQuery, items]);
+
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -255,9 +267,14 @@ export default function LostAndFoundPage() {
         </div>
 
         <div className="lg:col-span-2">
-            <h2 className="text-2xl font-semibold font-headline mb-4">Recently Reported Items</h2>
+            <div className="flex justify-between items-center mb-4">
+                <h2 className="text-2xl font-semibold font-headline">Recently Reported Items</h2>
+                {searchQuery && (
+                    <p className="text-sm text-muted-foreground">Filtering for &quot;{searchQuery}&quot;</p>
+                )}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {items.map((item) => (
+            {filteredItems.map((item) => (
               <Card key={item.id} className="flex flex-col">
                 <CardHeader className="p-0">
                   <div className="relative aspect-video w-full overflow-hidden rounded-t-lg">
@@ -327,11 +344,13 @@ export default function LostAndFoundPage() {
               </Card>
             ))}
           </div>
-          {items.length === 0 && (
+          {filteredItems.length === 0 && (
             <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 py-16 text-center">
                 <Package className="h-12 w-12 text-muted-foreground" />
-                <h3 className="mt-4 text-lg font-semibold">No Items Reported Yet</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Be the first to report a lost or found item.</p>
+                <h3 className="mt-4 text-lg font-semibold">{searchQuery ? 'No Matching Items' : 'No Items Reported Yet'}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                    {searchQuery ? 'Try a different search term.' : 'Be the first to report a lost or found item.'}
+                </p>
             </div>
           )}
         </div>

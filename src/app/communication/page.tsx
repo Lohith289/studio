@@ -98,6 +98,15 @@ export default function CommunicationPage() {
     }, [selectedGroupChat?.chat]);
 
 
+    const filteredAnnouncements = useMemo(() => {
+        if (!searchQuery) return announcements;
+        return announcements.filter(item =>
+            item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.sender.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+    }, [searchQuery]);
+
     const filteredMessages = useMemo(() => {
         if (!searchQuery) return messages;
         return messages.filter(msg =>
@@ -190,16 +199,22 @@ export default function CommunicationPage() {
                     <Card>
                         <CardHeader>
                             <CardTitle>Latest Announcements</CardTitle>
+                            <CardDescription>
+                                {searchQuery ? `Filtering for "${searchQuery}"` : 'The most recent updates from campus organizations.'}
+                            </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
-                            {announcements.map((item, index) => (
+                            {filteredAnnouncements.map((item, index) => (
                                 <div key={index}>
                                     <h3 className="font-semibold">{item.title}</h3>
                                     <p className="text-sm text-muted-foreground">From {item.sender} on {item.date}</p>
                                     <p className="mt-2 text-sm">{item.content}</p>
-                                    {index < announcements.length - 1 && <Separator className="mt-6" />}
+                                    {index < filteredAnnouncements.length - 1 && <Separator className="mt-6" />}
                                 </div>
                             ))}
+                             {filteredAnnouncements.length === 0 && (
+                                <p className="text-sm text-center text-muted-foreground">No announcements match your search.</p>
+                            )}
                         </CardContent>
                     </Card>
                 </TabsContent>
@@ -236,6 +251,9 @@ export default function CommunicationPage() {
                                         </div>
                                     </div>
                                 ))}
+                                {filteredMessages.length === 0 && (
+                                    <p className="text-sm text-center text-muted-foreground p-4">No messages match your search.</p>
+                                )}
                             </div>
                         </div>
                         <div className="w-2/3 flex flex-col">
@@ -306,6 +324,9 @@ export default function CommunicationPage() {
                                         </div>
                                     </div>
                                 ))}
+                                {filteredProjectGroups.length === 0 && (
+                                    <p className="text-sm text-center text-muted-foreground p-4">No groups match your search.</p>
+                                )}
                             </div>
                             <div className="p-4 border-t">
                                  <Button variant="outline" className="w-full" onClick={() => router.push('/projects')}>
