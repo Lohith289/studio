@@ -29,7 +29,12 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
-        <SidebarTrigger className="group-data-[collapsible=icon]:hidden md:flex" />
+        <div className="flex items-center gap-2">
+            <SidebarTrigger className="group-data-[collapsible=icon]:hidden md:flex" />
+            <span className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">
+                <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
+            </span>
+        </div>
         <div className="flex flex-1 items-center justify-end gap-4">
           <div className="relative flex-initial md:grow-0">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
