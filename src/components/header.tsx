@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { ThemeToggle } from './theme-toggle';
 
 export function Header() {
   return (
@@ -28,6 +29,7 @@ export function Header() {
         />
       </div>
       <div className="flex-1" />
+      <ThemeToggle />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-9 w-9 rounded-full">
