@@ -162,7 +162,13 @@ export default function CommunicationPage() {
                     <Card className="h-[600px] flex">
                         <div className="w-1/3 border-r flex flex-col">
                              <div className="p-4 border-b">
-                                <p className="text-sm text-muted-foreground">Using global search...</p>
+                                <p className="text-sm text-muted-foreground truncate">
+                                    {searchQuery ? (
+                                        <>
+                                            Filtering for: <span className="font-semibold text-foreground">{searchQuery}</span>
+                                        </>
+                                    ) : "Use the top search bar to filter."}
+                                </p>
                             </div>
                             <div className="p-2 flex-1 overflow-y-auto">
                                 {filteredMessages.map((msg) => (
