@@ -18,6 +18,7 @@ import { ThemeToggle } from './theme-toggle';
 import { useSearch } from '@/context/SearchProvider';
 import { useState } from 'react';
 import { ProfileDialog } from './profile-dialog';
+import Link from 'next/link';
 
 export function Header() {
   const { searchQuery, setSearchQuery } = useSearch();
@@ -59,7 +60,9 @@ export function Header() {
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => setIsProfileDialogOpen(true)}>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/settings">Settings</Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Logout</DropdownMenuItem>
           </DropdownMenuContent>
