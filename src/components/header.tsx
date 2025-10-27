@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -28,7 +29,8 @@ export function Header() {
     <>
       <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
         <SidebarTrigger className="group-data-[collapsible=icon]:hidden md:flex" />
-        <div className="relative flex-1 md:grow-0">
+        <div className="flex-1" />
+        <div className="relative flex-initial md:grow-0">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
@@ -39,7 +41,6 @@ export function Header() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-        <div className="flex-1" />
         <ThemeToggle />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
