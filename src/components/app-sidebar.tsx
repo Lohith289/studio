@@ -55,7 +55,7 @@ export function AppSidebar() {
         <Button variant="ghost" className="h-auto p-0" onClick={toggleSidebar}>
           <div className="flex items-center gap-2 p-2">
             <Logo className="text-primary" />
-            <span className="text-lg font-semibold font-headline group-data-[collapsible=icon]:hidden">
+            <span className="text-xl font-semibold font-headline group-data-[collapsible=icon]:hidden">
               <span className="text-red-600">U</span>ni
               <span className="text-red-600">V</span>erse
             </span>
