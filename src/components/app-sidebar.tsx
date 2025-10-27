@@ -16,7 +16,6 @@ import {
   Shield,
   Search,
   MessageSquare,
-  Calendar,
   Star,
   LifeBuoy,
   Settings,
@@ -28,7 +27,6 @@ const menuItems = [
   { href: '/safety', label: 'Safety Alerts', icon: Shield },
   { href: '/resources', label: 'Resource Locator', icon: Search },
   { href: '/communication', label: 'Communication', icon: MessageSquare },
-  { href: '/events', label: 'Events', icon: Calendar },
   { href: '/feedback', label: 'Feedback', icon: Star },
 ];
 

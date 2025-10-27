@@ -26,13 +26,6 @@ const quickLinks = [
     href: "/resources",
     image: PlaceHolderImages.find(img => img.id === 'dashboard-resources'),
   },
-  {
-    title: "Campus Events",
-    description: "Discover what's happening.",
-    icon: Bell,
-    href: "/events",
-    image: PlaceHolderImages.find(img => img.id === 'dashboard-events'),
-  },
 ];
 
 const announcements = [
@@ -40,12 +33,6 @@ const announcements = [
     { id: 2, title: "Annual Spring Fling concert lineup announced", date: "4 days ago", category: "Campus Life" },
     { id: 3, title: "Scheduled maintenance for student portal on Sunday", date: "5 days ago", category: "Services" },
 ]
-
-const upcomingEvents = [
-    { id: 1, title: "Tech Innovators Guest Lecture", date: "Tomorrow, 3:00 PM", location: "Hall C" },
-    { id: 2, title: "Varsity Soccer vs. State University", date: "Sat, 1:00 PM", location: "Athletics Field" },
-]
-
 
 export default function Dashboard() {
   return (
@@ -60,7 +47,7 @@ export default function Dashboard() {
       </section>
 
       <section>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
           {quickLinks.map((item) => (
             <Link href={item.href} key={item.title}>
               <Card className="overflow-hidden h-full flex flex-col group hover:shadow-lg transition-shadow duration-300">
@@ -94,7 +81,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section className="grid gap-8 md:grid-cols-2">
+      <section className="grid gap-8 md:grid-cols-1">
         <Card>
             <CardHeader>
                 <CardTitle className="font-headline">Recent Announcements</CardTitle>
@@ -109,26 +96,6 @@ export default function Dashboard() {
                             <div>
                                 <p className="font-semibold">{announcement.title}</p>
                                 <p className="text-sm text-muted-foreground">{announcement.date}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            </CardContent>
-        </Card>
-        <Card>
-            <CardHeader>
-                <CardTitle className="font-headline">Upcoming Events</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <ul className="space-y-4">
-                     {upcomingEvents.map(event => (
-                        <li key={event.id} className="flex items-start gap-4">
-                            <div className="bg-muted p-2 rounded-full">
-                                <Calendar className="h-5 w-5 text-muted-foreground"/>
-                            </div>
-                             <div>
-                                <p className="font-semibold">{event.title}</p>
-                                <p className="text-sm text-muted-foreground">{event.date} &middot; {event.location}</p>
                             </div>
                         </li>
                     ))}
