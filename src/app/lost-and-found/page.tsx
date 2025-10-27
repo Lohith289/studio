@@ -1,0 +1,263 @@
+
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { Upload, Package, PackageCheck } from 'lucide-react';
+import Image from 'next/image';
+
+type LostAndFoundItem = {
+  id: number;
+  name: string;
+  description: string;
+  location: string;
+  status: 'Lost' | 'Found';
+  image: string | null;
+  reportedAt: Date;
+};
+
+const initialItems: LostAndFoundItem[] = [
+  {
+    id: 1,
+    name: 'Blue Water Bottle',
+    description: 'A standard blue plastic water bottle, half full.',
+    location: 'Main Library, 2nd floor',
+    status: 'Found',
+    image: 'https://picsum.photos/seed/item1/300/200',
+    reportedAt: new Date(Date.now() - 1 * 60 * 60 * 1000),
+  },
+  {
+    id: 2,
+    name: 'Calculus Textbook',
+    description: 'Has a coffee stain on the front cover.',
+    location: 'Science Building, Room 101',
+    status: 'Lost',
+    image: 'https://picsum.photos/seed/item2/300/200',
+    reportedAt: new Date(Date.now() - 3 * 60 * 60 * 1000),
+  },
+  {
+    id: 3,
+    name: 'Set of Keys',
+    description: 'Car key and two house keys on a university keychain.',
+    location: 'Student Union Parking Lot',
+    status: 'Found',
+    image: 'https://picsum.photos/seed/item3/300/200',
+    reportedAt: new Date(Date.now() - 24 * 60 * 60 * 1000),
+  },
+];
+
+export default function LostAndFoundPage() {
+  const { toast } = useToast();
+  const [items, setItems] = useState<LostAndFoundItem[]>(initialItems);
+  const [itemName, setItemName] = useState('');
+  const [description, setDescription] = useState('');
+  const [location, setLocation] = useState('');
+  const [status, setStatus] = useState<'Lost' | 'Found'>('Lost');
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!itemName || !description || !location) {
+      toast({
+        variant: 'destructive',
+        title: 'Missing Information',
+        description: 'Please fill out all required fields.',
+      });
+      return;
+    }
+    setSubmitting(true);
+
+    // Simulate form submission
+    setTimeout(() => {
+      const newItem: LostAndFoundItem = {
+        id: items.length + 1,
+        name: itemName,
+        description,
+        location,
+        status,
+        image: imagePreview,
+        reportedAt: new Date(),
+      };
+      setItems([newItem, ...items]);
+
+      // Reset form
+      setItemName('');
+      setDescription('');
+      setLocation('');
+      setStatus('Lost');
+      setImagePreview(null);
+      setSubmitting(false);
+
+      toast({
+        title: 'Item Reported',
+        description: `Your ${status.toLowerCase()} item has been successfully reported.`,
+      });
+    }, 1000);
+  };
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold font-headline">Lost & Found</h1>
+        <p className="mt-2 text-muted-foreground">
+          Report and search for lost or found items on campus.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-1">
+          <Card>
+            <form onSubmit={handleSubmit}>
+              <CardHeader>
+                <CardTitle>Report an Item</CardTitle>
+                <CardDescription>
+                  Fill out the form below to report a lost or found item.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="status">Status</Label>
+                  <Select
+                    value={status}
+                    onValueChange={(value: 'Lost' | 'Found') => setStatus(value)}
+                  >
+                    <SelectTrigger id="status">
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Lost">Lost</SelectItem>
+                      <SelectItem value="Found">Found</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="itemName">Item Name</Label>
+                  <Input
+                    id="itemName"
+                    value={itemName}
+                    onChange={(e) => setItemName(e.target.value)}
+                    placeholder="e.g., Black Leather Wallet"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="description">Description</Label>
+                  <Textarea
+                    id="description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Provide details about the item."
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="location">Last Known Location</Label>
+                  <Input
+                    id="location"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    placeholder="e.g., Campus Library, 3rd Floor"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="image">Image (Optional)</Label>
+                   <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="text-sm file:text-foreground"/>
+                   {imagePreview && (
+                       <div className="mt-2 relative aspect-video w-full rounded-md overflow-hidden border">
+                           <Image src={imagePreview} alt="Preview of uploaded item" layout="fill" objectFit="cover" />
+                       </div>
+                   )}
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" className="w-full" disabled={submitting}>
+                  {submitting ? 'Submitting...' : 'Submit Report'}
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
+        </div>
+
+        <div className="lg:col-span-2">
+            <h2 className="text-2xl font-semibold font-headline mb-4">Recently Reported Items</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {items.map((item) => (
+              <Card key={item.id}>
+                <CardHeader className="p-0">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-t-lg">
+                    {item.image ? (
+                        <Image
+                            src={item.image}
+                            alt={item.name}
+                            layout="fill"
+                            objectFit="cover"
+                            data-ai-hint="lost item"
+                        />
+                    ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-muted">
+                            <Package className="h-12 w-12 text-muted-foreground" />
+                        </div>
+                    )}
+                  </div>
+                </CardHeader>
+                <CardContent className="p-4">
+                  <CardTitle className="text-lg mb-2 flex items-center justify-between">
+                    {item.name}
+                    <Badge variant={item.status === 'Found' ? 'default' : 'destructive'} className="text-xs">
+                        {item.status === 'Found' ? <PackageCheck className="mr-1 h-3 w-3" /> : <Package className="mr-1 h-3 w-3" />}
+                        {item.status}
+                    </Badge>
+                  </CardTitle>
+                  <CardDescription className="text-sm line-clamp-2">{item.description}</CardDescription>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    <span className="font-semibold">Location:</span> {item.location}
+                  </p>
+                </CardContent>
+                 <CardFooter className="flex justify-between items-center text-xs text-muted-foreground p-4 pt-0">
+                    <span>{item.reportedAt.toLocaleDateString()}</span>
+                    <Button variant="link" className="p-0 h-auto">View Details</Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+          {items.length === 0 && (
+            <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 py-16 text-center">
+                <Package className="h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-4 text-lg font-semibold">No Items Reported Yet</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Be the first to report a lost or found item.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

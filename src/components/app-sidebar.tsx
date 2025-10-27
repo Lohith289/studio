@@ -23,6 +23,7 @@ import {
   Settings,
   Lightbulb,
   Sparkles,
+  PackageSearch,
 } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -33,6 +34,7 @@ const menuItems = [
   { href: '/resources', label: 'Resource Locator', icon: Search },
   { href: '/communication', label: 'Communication', icon: MessageSquare },
   { href: '/projects', label: 'Projects', icon: Lightbulb },
+  { href: '/lost-and-found', label: 'Lost & Found', icon: PackageSearch },
   { href: '/ai-chatbot', label: 'AI Chat', icon: Sparkles },
 ];
 
