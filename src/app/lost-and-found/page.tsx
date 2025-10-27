@@ -166,7 +166,7 @@ export default function LostAndFoundPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Lost & Found</h1>
+        <h1 className="text-3xl font-bold font-headline">Lost &amp; Found</h1>
         <p className="mt-2 text-muted-foreground">
           Report and search for lost or found items on campus.
         </p>
@@ -263,11 +263,11 @@ export default function LostAndFoundPage() {
                   <div className="relative aspect-video w-full overflow-hidden rounded-t-lg">
                     {item.image ? (
                         <Image
-                            src={item.image}
+                            src={item.image.replace(/seed\/\w+\//, `seed/${item.status}${item.id}/`)}
                             alt={item.name}
                             fill
                             objectFit="cover"
-                            data-ai-hint="lost item"
+                            data-ai-hint={item.status === 'Lost' ? 'lost item' : 'found item'}
                         />
                     ) : (
                         <div className="flex h-full w-full items-center justify-center bg-muted">
