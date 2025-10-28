@@ -1,4 +1,5 @@
 
+
 import Image from "next/image";
 import {
   Card,
@@ -18,7 +19,6 @@ const quickLinks = [
     description: "Find the fastest route on campus.",
     icon: Navigation,
     href: "/navigation",
-    image: PlaceHolderImages.find(img => img.id === 'dashboard-navigation'),
   },
   {
     title: "Resource Locator",
@@ -32,7 +32,6 @@ const quickLinks = [
     description: "Stay informed about campus safety.",
     icon: Shield,
     href: "/safety",
-    image: PlaceHolderImages.find(img => img.id === 'dashboard-safety'),
   },
   {
     title: "Lost & Found",
