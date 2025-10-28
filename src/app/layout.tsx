@@ -1,18 +1,10 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { SearchProvider } from '@/context/SearchProvider';
 import { Inter, Space_Grotesk } from 'next/font/google';
-import { AppSidebar } from '@/components/app-sidebar';
-import { Header } from '@/components/header';
-import {
-  Sidebar,
-  SidebarInset,
-  SidebarProvider,
-  SidebarRail,
-} from '@/components/ui/sidebar';
-import { ChatbotFAB } from '@/components/chatbot-fab';
 
 
 const inter = Inter({
@@ -48,19 +40,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SearchProvider>
-            <SidebarProvider>
-              <Sidebar collapsible="icon">
-                <AppSidebar />
-                <SidebarRail />
-              </Sidebar>
-              <SidebarInset>
-                <Header />
-                <main className="flex-1 p-4 sm:p-6 lg:p-8">
-                  {children}
-                </main>
-                <ChatbotFAB />
-              </SidebarInset>
-            </SidebarProvider>
+            {children}
           </SearchProvider>
           <Toaster />
         </ThemeProvider>

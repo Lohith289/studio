@@ -12,7 +12,10 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         fontFamily="var(--font-space-grotesk), sans-serif" 
         fontWeight="bold" 
         fontSize="80" 
-        fill="#ef4444"
+        fill="hsl(var(--primary))"
+        stroke="hsl(var(--primary-foreground))"
+        strokeWidth="4"
+        paintOrder="stroke"
         textAnchor="middle" 
         dominantBaseline="middle"
       >
