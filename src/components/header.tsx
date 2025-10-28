@@ -36,7 +36,7 @@ export function Header() {
       title: "Logged Out",
       description: "You have been successfully logged out.",
     });
-    router.push('/login');
+    router.push('/');
   }
 
   return (
@@ -90,7 +90,7 @@ export function Header() {
             </DropdownMenu>
           ) : (
             <Button asChild>
-                <Link href="/login">
+                <Link href="/">
                     <LogIn className="mr-2 h-4 w-4"/>
                     Login
                 </Link>

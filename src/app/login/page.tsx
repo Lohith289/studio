@@ -27,7 +27,7 @@ export default function LoginPage() {
                     title: "Login Successful",
                     description: "Welcome back!",
                 });
-                router.push('/');
+                router.push('/home');
             } else {
                 toast({
                     variant: 'destructive',
