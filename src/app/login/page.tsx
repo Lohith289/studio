@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export default function LoginPage() {
     const router = useRouter();
     const { toast } = useToast();
+    const [activeTab, setActiveTab] = useState("login");
     
     // Login state
     const [loginEmail, setLoginEmail] = useState('');
@@ -58,8 +59,7 @@ export default function LoginPage() {
                     description: "Your account has been created. Please log in.",
                 });
                 // switch to login tab after successful signup
-                 document.querySelector('[data-state="inactive"][value="login"]')?.ariaSelected = "true";
-
+                setActiveTab("login");
             } else {
                 toast({
                     variant: 'destructive',
@@ -93,7 +93,7 @@ export default function LoginPage() {
                     <CardDescription>Enter your credentials to access your account</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Tabs defaultValue="login" className="w-full">
+                    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="login">Login</TabsTrigger>
                             <TabsTrigger value="signup">Sign Up</TabsTrigger>
