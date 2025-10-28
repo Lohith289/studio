@@ -36,12 +36,26 @@ type HomePageClientProps = {
 
 export function HomePageClient({ announcements, images }: HomePageClientProps) {
   const quickLinks: QuickLink[] = [
+     {
+      title: "Smart Navigation",
+      description: "Find the fastest route on campus.",
+      icon: Navigation,
+      href: "/navigation",
+      image: images['dashboard-navigation'],
+    },
     {
       title: "Resource Locator",
       description: "Locate labs, libraries, and more.",
       icon: PackageSearch,
       href: "/resources",
       image: images['dashboard-resources'],
+    },
+    {
+      title: "Safety Alerts",
+      description: "Stay informed about campus safety.",
+      icon: Shield,
+      href: "/safety",
+      image: images['dashboard-safety'],
     },
     {
       title: "Lost & Found",
@@ -64,7 +78,7 @@ export function HomePageClient({ announcements, images }: HomePageClientProps) {
       </section>
 
       <section>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
           {quickLinks.map((item) => (
             <Link href={item.href} key={item.title}>
               <Card className="overflow-hidden h-full flex flex-col group hover:shadow-lg transition-shadow duration-300">
