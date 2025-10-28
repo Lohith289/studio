@@ -41,7 +41,7 @@ export function HomePageClient({ announcements, images }: HomePageClientProps) {
       description: "Find the fastest route on campus.",
       icon: Navigation,
       href: "/navigation",
-      image: images['dashboard-resources'],
+      image: images['dashboard-navigation'],
     },
     {
       title: "Resource Locator",
@@ -55,7 +55,7 @@ export function HomePageClient({ announcements, images }: HomePageClientProps) {
       description: "Stay informed about campus safety.",
       icon: Shield,
       href: "/safety",
-      image: images['dashboard-resources'],
+      image: images['dashboard-safety'],
     },
     {
       title: "Lost & Found",
