@@ -8,6 +8,10 @@ import { Logo } from "@/components/logo";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Sparkles } from "lucide-react";
 import { FormEvent, useRef, useState, useEffect } from "react";
+import { AppSidebar } from '@/components/app-sidebar';
+import { ChatbotFAB } from '@/components/chatbot-fab';
+import { Header } from '@/components/header';
+import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 type Message = {
     sender: 'user' | 'bot';
@@ -57,56 +61,67 @@ export default function AiChatbotPage() {
     };
 
     return (
-        <div className="flex flex-col h-[calc(100vh-8rem)]">
-            <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
-                {messages.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center h-full text-center">
-                        <div className="p-4 bg-primary/10 rounded-full mb-4">
-                           <Sparkles className="w-10 h-10 text-primary" />
-                        </div>
-                        <h1 className="text-3xl font-bold font-headline">AI Assistant</h1>
-                        <p className="mt-2 text-muted-foreground max-w-md">
-                           I'm UniVerse, your smart campus assistant. How can I help you today?
-                        </p>
-                    </div>
-                ) : (
-                    messages.map((message, index) => (
-                        <div key={index} className={`flex items-start gap-4 ${message.sender === 'user' ? 'justify-end' : ''}`}>
-                             {message.sender === 'bot' && (
-                                <Avatar className="w-9 h-9 border">
-                                    <div className="bg-primary/80 h-full w-full flex items-center justify-center">
-                                       <Logo className="h-5 w-5 text-primary-foreground" />
+        <SidebarProvider>
+            <Sidebar>
+                <AppSidebar />
+            </Sidebar>
+            <SidebarInset>
+                <Header />
+                <main className="flex-1">
+                    <div className="flex flex-col h-[calc(100vh-4rem)]">
+                        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+                            {messages.length === 0 ? (
+                                <div className="flex flex-col items-center justify-center h-full text-center">
+                                    <div className="p-4 bg-primary/10 rounded-full mb-4">
+                                    <Sparkles className="w-10 h-10 text-primary" />
                                     </div>
-                                </Avatar>
+                                    <h1 className="text-3xl font-bold font-headline">AI Assistant</h1>
+                                    <p className="mt-2 text-muted-foreground max-w-md">
+                                    I'm UniVerse, your smart campus assistant. How can I help you today?
+                                    </p>
+                                </div>
+                            ) : (
+                                messages.map((message, index) => (
+                                    <div key={index} className={`flex items-start gap-4 ${message.sender === 'user' ? 'justify-end' : ''}`}>
+                                        {message.sender === 'bot' && (
+                                            <Avatar className="w-9 h-9 border">
+                                                <div className="bg-primary/80 h-full w-full flex items-center justify-center">
+                                                <Logo className="h-5 w-5 text-primary-foreground" />
+                                                </div>
+                                            </Avatar>
+                                        )}
+                                        <div className={`rounded-lg px-4 py-3 max-w-xl shadow-sm ${message.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-card'}`}>
+                                            <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+                                        </div>
+                                        {message.sender === 'user' && (
+                                            <Avatar className="w-9 h-9">
+                                                <AvatarImage src="https://picsum.photos/seed/currentuser/40/40" />
+                                                <AvatarFallback>Y</AvatarFallback>
+                                            </Avatar>
+                                        )}
+                                    </div>
+                                ))
                             )}
-                            <div className={`rounded-lg px-4 py-3 max-w-xl shadow-sm ${message.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-card'}`}>
-                                <p className="text-sm whitespace-pre-wrap">{message.text}</p>
-                            </div>
-                            {message.sender === 'user' && (
-                                <Avatar className="w-9 h-9">
-                                    <AvatarImage src="https://picsum.photos/seed/currentuser/40/40" />
-                                    <AvatarFallback>Y</AvatarFallback>
-                                </Avatar>
-                            )}
+                            <div ref={messagesEndRef} />
                         </div>
-                    ))
-                )}
-                 <div ref={messagesEndRef} />
-            </div>
-            <div className="p-4 border-t bg-background">
-                <form onSubmit={handleSubmit} className="flex items-center gap-2">
-                    <Input
-                        value={input}
-                        onChange={e => setInput(e.target.value)}
-                        placeholder="Ask me anything about campus..."
-                        className="flex-1"
-                        disabled={loading}
-                    />
-                    <Button type="submit" size="icon" disabled={loading || !input.trim()}>
-                        {loading ? <Sparkles className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                    </Button>
-                </form>
-            </div>
-        </div>
+                        <div className="p-4 border-t bg-background">
+                            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+                                <Input
+                                    value={input}
+                                    onChange={e => setInput(e.target.value)}
+                                    placeholder="Ask me anything about campus..."
+                                    className="flex-1"
+                                    disabled={loading}
+                                />
+                                <Button type="submit" size="icon" disabled={loading || !input.trim()}>
+                                    {loading ? <Sparkles className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                                </Button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+                <ChatbotFAB />
+            </SidebarInset>
+        </SidebarProvider>
     );
 }

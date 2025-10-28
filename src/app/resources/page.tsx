@@ -13,6 +13,10 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useToast } from "@/hooks/use-toast";
 import { useSearch } from "@/context/SearchProvider";
 import { formatDistanceToNow } from 'date-fns';
+import { AppSidebar } from '@/components/app-sidebar';
+import { ChatbotFAB } from '@/components/chatbot-fab';
+import { Header } from '@/components/header';
+import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 const initialResources = [
   { id: "1", name: "Main Library", type: "Library", occupancy: 78, updatedAt: new Date(Date.now() - 2 * 60 * 1000) },
@@ -187,5 +191,18 @@ function ResourcesClient() {
 }
 
 export default function ResourcesPage() {
-    return <ResourcesClient />;
+    return (
+        <SidebarProvider>
+            <Sidebar>
+                <AppSidebar />
+            </Sidebar>
+            <SidebarInset>
+                <Header />
+                <main className="flex-1 p-4 sm:p-6 lg:p-8">
+                    <ResourcesClient />
+                </main>
+                <ChatbotFAB />
+            </SidebarInset>
+        </SidebarProvider>
+    );
 }

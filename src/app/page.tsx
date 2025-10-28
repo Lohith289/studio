@@ -22,6 +22,17 @@ export default function Dashboard() {
   };
 
   return (
-      <HomePageClient announcements={announcements} images={images} />
+    <SidebarProvider>
+        <Sidebar collapsible="icon">
+            <AppSidebar />
+        </Sidebar>
+        <SidebarInset>
+            <Header />
+            <main className="flex-1 p-4 sm:p-6 lg:p-8">
+                <HomePageClient announcements={announcements} images={images} />
+            </main>
+            <ChatbotFAB />
+        </SidebarInset>
+    </SidebarProvider>
   );
 }
