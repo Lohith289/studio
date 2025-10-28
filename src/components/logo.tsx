@@ -17,7 +17,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         dominantBaseline="middle"
       >
         <text>
-          <tspan x="50" y="60">V</tspan>
+          
         </text>
       </g>
     </svg>
