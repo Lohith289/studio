@@ -3,7 +3,7 @@
 import { AppSidebar } from '@/components/app-sidebar';
 import { ChatbotFAB } from '@/components/chatbot-fab';
 import { Header } from '@/components/header';
-import { Sidebar, SidebarInset, SidebarProvider, SidebarRail } from '@/components/ui/sidebar';
+import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { HomePageClient } from "./home-page-client";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -24,9 +24,8 @@ export default function Dashboard() {
 
   return (
       <SidebarProvider>
-        <Sidebar collapsible="icon">
+        <Sidebar collapsible="none">
           <AppSidebar />
-          <SidebarRail />
         </Sidebar>
         <SidebarInset>
           <Header />
