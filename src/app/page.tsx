@@ -24,7 +24,7 @@ export default function Dashboard() {
 
   return (
       <SidebarProvider>
-        <Sidebar collapsible="none">
+        <Sidebar>
           <AppSidebar />
         </Sidebar>
         <SidebarInset>
