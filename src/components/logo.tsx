@@ -14,17 +14,16 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         fontSize="80" 
         fill="#ef4444"
         stroke="#000"
-        strokeWidth="6"
+        strokeWidth="8"
         textAnchor="middle" 
         dominantBaseline="middle"
         strokeLinejoin="round"
         strokeLinecap="round"
       >
-        {/* The U character as text */}
-        <text x="30" y="55">U</text>
-        
-        {/* A symmetrical V drawn with a path */}
-        <path d="M 52 25 L 68 85 L 84 25" />
+        <text>
+          <tspan x="30" y="60">U</tspan>
+          <tspan x="70" y="60">V</tspan>
+        </text>
       </g>
     </svg>
   );
