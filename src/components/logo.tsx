@@ -8,9 +8,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <text 
-        x="50" 
-        y="55" 
+      <g 
         fontFamily="var(--font-space-grotesk), sans-serif" 
         fontWeight="bold" 
         fontSize="80" 
@@ -19,9 +17,15 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         strokeWidth="6"
         textAnchor="middle" 
         dominantBaseline="middle"
+        strokeLinejoin="round"
+        strokeLinecap="round"
       >
-        <tspan>U</tspan><tspan>V</tspan>
-      </text>
+        {/* The U character as text */}
+        <text x="30" y="55">U</text>
+        
+        {/* A symmetrical V drawn with a path */}
+        <path d="M 52 25 L 68 85 L 84 25" />
+      </g>
     </svg>
   );
 }
