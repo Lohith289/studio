@@ -36,6 +36,7 @@ export function Header() {
       title: "Logged Out",
       description: "You have been successfully logged out.",
     });
+    router.push('/login');
   }
 
   return (
@@ -88,9 +89,11 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button onClick={() => setIsLoggedIn(true)} variant="outline">
-                <LogIn className="mr-2 h-4 w-4"/>
-                Login
+            <Button asChild>
+                <Link href="/login">
+                    <LogIn className="mr-2 h-4 w-4"/>
+                    Login
+                </Link>
             </Button>
           )}
         </div>
