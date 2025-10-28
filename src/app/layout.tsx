@@ -4,15 +4,6 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { SearchProvider } from '@/context/SearchProvider';
 import { Inter, Space_Grotesk } from 'next/font/google';
-import {
-  Sidebar,
-  SidebarInset,
-  SidebarProvider,
-  SidebarRail,
-} from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
-import { Header } from '@/components/header';
-import { ChatbotFAB } from '@/components/chatbot-fab';
 
 
 const inter = Inter({
@@ -48,9 +39,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SearchProvider>
-             <SidebarProvider>
-                {children}
-            </SidebarProvider>
+            {children}
           </SearchProvider>
           <Toaster />
         </ThemeProvider>

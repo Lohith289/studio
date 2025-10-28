@@ -10,9 +10,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
-import { SidebarProvider } from "@/components/ui/sidebar";
 
-function LoginPage() {
+export default function LoginPage() {
     const router = useRouter();
     const { toast } = useToast();
     const [email, setEmail] = useState('');
@@ -89,12 +88,4 @@ function LoginPage() {
             </Card>
         </div>
     );
-}
-
-export default function App() {
-  return (
-    <SidebarProvider>
-      <LoginPage />
-    </SidebarProvider>
-  )
 }
