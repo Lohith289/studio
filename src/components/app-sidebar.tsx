@@ -54,7 +54,7 @@ export function AppSidebar() {
     <>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-            <SidebarTrigger />
+            
             <Link href="/" className="font-bold font-headline text-lg">
                 <span className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">
                     <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
