@@ -56,9 +56,9 @@ export function Header() {
         <div className="flex items-center">
             <SidebarTrigger className="group-data-[collapsible=icon]:hidden md:flex" />
              <Link href="/" className="font-bold font-headline text-lg items-center group-data-[collapsible=icon]:hidden md:flex hidden">
-                <Logo className="h-8 w-8 mr-2 text-primary" />
+                <Logo className="h-8 w-8 text-primary" />
                 <span className="text-2xl font-bold font-headline">
-                    <span className="text-red-500">U</span>ni<span className="text-red-500">V</span>erse
+                    <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
                 </span>
             </Link>
         </div>
