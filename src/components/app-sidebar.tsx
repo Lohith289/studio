@@ -47,7 +47,8 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    return href === '/' ? pathname === '/' : pathname.startsWith(href);
+    // Exact match for homepage, startsWith for other pages.
+    return href === '/' ? pathname === '/' : pathname.startsWith(href) && href !== '/';
   };
 
   return (
