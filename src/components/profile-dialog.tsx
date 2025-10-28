@@ -76,7 +76,7 @@ export function ProfileDialog({ isOpen, onOpenChange, currentImage, onSave }: Pr
         <DialogHeader>
           <DialogTitle>Edit Profile</DialogTitle>
           <DialogDescription>
-            Update your profile picture.
+            Update your profile picture and details.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-6 py-4">
@@ -86,7 +86,7 @@ export function ProfileDialog({ isOpen, onOpenChange, currentImage, onSave }: Pr
                     <AvatarFallback>U</AvatarFallback>
                 </Avatar>
                 <Input 
-                    id="picture" 
+                    id="pictureFile" 
                     type="file" 
                     accept="image/png, image/jpeg, image/gif"
                     onChange={handleFileChange}
@@ -95,6 +95,14 @@ export function ProfileDialog({ isOpen, onOpenChange, currentImage, onSave }: Pr
                 />
                 <Button variant="outline" onClick={handleChooseFile}>Choose Photo</Button>
                 <p className="text-xs text-muted-foreground">Max file size: 2MB. JPG, PNG, or GIF.</p>
+            </div>
+             <div className="space-y-2">
+                <Label htmlFor="name">Name</Label>
+                <Input id="name" defaultValue="Your Name" />
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" defaultValue="your.email@university.edu" disabled/>
             </div>
         </div>
         <DialogFooter>
