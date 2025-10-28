@@ -55,7 +55,7 @@ export function HomePageClient({ announcements, images }: HomePageClientProps) {
       description: "Stay informed about campus safety.",
       icon: Shield,
       href: "/safety",
-      image: images['dashboard-safety'],
+      image: images['dashboard-resources'],
     },
     {
       title: "Lost & Found",
