@@ -55,16 +55,19 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader>
-        <Button variant="ghost" className="h-auto p-0" onClick={toggleSidebar}>
-          <div className="flex items-center justify-center p-2 group-data-[collapsible=icon]:w-9 group-data-[collapsible=icon]:h-9">
-            <span className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg p-2">
+             <span className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">
               <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
             </span>
              <span className="text-lg font-bold font-headline hidden group-data-[collapsible=icon]:block">
               <span className="text-red-600">U</span><span className="text-red-600">V</span>
             </span>
-          </div>
-        </Button>
+          </Link>
+          <Button variant="ghost" className="h-auto p-2 group-data-[collapsible=icon]:hidden" onClick={toggleSidebar}>
+            <span className="sr-only">Toggle Sidebar</span>
+          </Button>
+        </div>
       </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
