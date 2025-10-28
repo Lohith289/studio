@@ -13,12 +13,8 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         fontWeight="bold" 
         fontSize="80" 
         fill="#ef4444"
-        stroke="#000"
-        strokeWidth="8"
         textAnchor="middle" 
         dominantBaseline="middle"
-        strokeLinejoin="round"
-        strokeLinecap="round"
       >
         <text>
           <tspan x="30" y="60">U</tspan>
