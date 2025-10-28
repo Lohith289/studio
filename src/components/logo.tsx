@@ -13,10 +13,10 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         y="55" 
         fontFamily="var(--font-space-grotesk), sans-serif" 
         fontWeight="bold" 
-        fontSize="60" 
+        fontSize="80" 
         fill="#ef4444"
         stroke="#000"
-        strokeWidth="3"
+        strokeWidth="6"
         textAnchor="middle" 
         dominantBaseline="middle"
       >
