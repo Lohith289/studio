@@ -27,7 +27,7 @@ export function Header() {
   const { searchQuery, setSearchQuery } = useSearch();
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   const [profileImage, setProfileImage] = useState("https://picsum.photos/seed/user1/40/40");
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
 
