@@ -10,6 +10,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   useSidebar,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
   Home,
@@ -24,7 +25,6 @@ import {
   Sparkles,
   PackageSearch,
 } from 'lucide-react';
-import { Button } from './ui/button';
 
 const menuItems = [
   { href: '/', label: 'Home', icon: Home },
@@ -45,7 +45,6 @@ const footerMenuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { toggleSidebar } = useSidebar();
 
   const isActive = (href: string) => {
     return href === '/' ? pathname === '/' : pathname.startsWith(href);
