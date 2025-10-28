@@ -20,15 +20,15 @@
     },
     {
       "id": "dashboard-navigation",
-      "description": "A person looking at a map on their phone.",
-      "imageUrl": "https://images.unsplash.com/photo-1731082154898-2e63df0f2a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwaG9uZSUyMG1hcHxlbnwwfHx8fDE3NjE1MzMyNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "phone map"
+      "description": "A vibrant 3D map illustration on a smartphone screen, showing navigation pins and routes.",
+      "imageUrl": "https://images.unsplash.com/photo-1616444855844-3a7a9d582310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHw0fHwzZCUyMG1hcCUyMG5hdmlnYXRpb258ZW58MHx8fHwxNzE4NzIwNDU3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "map navigation"
     },
     {
       "id": "dashboard-resources",
-      "description": "A modern library interior.",
-      "imageUrl": "https://images.unsplash.com/photo-1568667256549-094345857637?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaWJyYXJ5JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYxNDcwMDEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "library interior"
+      "description": "A sunlit, modern university library with rows of bookshelves and comfortable seating.",
+      "imageUrl": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5fGVufDB8fHx8MTcxODcyMDQ5MXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "university library"
     },
     {
       "id": "dashboard-events",
@@ -38,15 +38,15 @@
     },
     {
       "id": "dashboard-safety",
-      "description": "A smartphone displaying a safety alert notification.",
-      "imageUrl": "https://images.unsplash.com/photo-1760985665148-a26c1844f74d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzYWZldHklMjBhbGVydHxlbnwwfHx8fDE3NjE1Nzk3NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "safety alert"
+      "description": "A close-up of a blue emergency light on a brick wall on a college campus.",
+      "imageUrl": "https://images.unsplash.com/photo-1620298282480-2a7f51a70d24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHwyfHxjYW1wdXMlMjBzYWZldHl8ZW58MHx8fHwxNzE4NzIwNTg3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "campus safety"
     },
     {
       "id": "dashboard-lost-found",
-      "description": "A collection of lost and found items like keys, a phone, and a wallet on a wooden table.",
-      "imageUrl": "https://images.unsplash.com/photo-1713664063695-b853dbf1da82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bG9zdCUyMGl0ZW1zfGVufDB8fHx8MTc2MTU0ODIxNHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lost items"
+      "description": "A wooden box filled with various lost and found items like keys, glasses, and a phone.",
+      "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHw1fHxsb3N0JTIwYW5kJTIwZm91bmR8ZW58MHx8fHwxNzE4NzIwNjE0fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "lost and found"
     }
   ]
 }
