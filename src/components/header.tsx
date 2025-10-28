@@ -31,7 +31,17 @@ export function Header() {
   const { toast } = useToast();
   const router = useRouter();
 
+  useEffect(() => {
+    // Check sessionStorage only on client side
+    if (typeof window !== 'undefined') {
+      const loggedInStatus = sessionStorage.getItem('isLoggedIn');
+      setIsLoggedIn(loggedInStatus === 'true');
+    }
+  }, []);
+
+
   const handleLogout = () => {
+    sessionStorage.removeItem('isLoggedIn');
     setIsLoggedIn(false);
     toast({
       title: "Logged Out",
