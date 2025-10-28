@@ -55,7 +55,7 @@ export function Header() {
       <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
         <div className="flex items-center">
             <SidebarTrigger className="group-data-[collapsible=icon]:hidden md:flex" />
-             <Link href="/" className="font-bold font-headline text-lg items-center group-data-[collapsible=icon]:hidden md:flex hidden ml-2">
+             <Link href="/" className="font-bold font-headline text-lg items-center group-data-[collapsible=icon]:hidden md:flex hidden">
                 <Logo className="h-8 w-8 mr-2 text-primary" />
                 <span className="text-2xl font-bold font-headline">
                     <span className="text-red-500">U</span>ni<span className="text-red-500">V</span>erse
