@@ -1,3 +1,4 @@
+
 import type { SVGProps } from 'react';
 
 export function Logo(props: SVGProps<SVGSVGElement>) {
@@ -12,10 +13,10 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         y="55" 
         fontFamily="var(--font-space-grotesk), sans-serif" 
         fontWeight="bold" 
-        fontSize="50" 
+        fontSize="60" 
         fill="#ef4444"
         stroke="#000"
-        strokeWidth="2"
+        strokeWidth="3"
         textAnchor="middle" 
         dominantBaseline="middle"
       >
