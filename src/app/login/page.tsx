@@ -27,7 +27,7 @@ export default function LoginPage() {
                     title: "Login Successful",
                     description: "Welcome back!",
                 });
-                router.push('/home');
+                router.push('/');
             } else {
                 toast({
                     variant: 'destructive',
@@ -40,11 +40,18 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-background">
-            <Card className="w-full max-w-sm">
+        <div className="relative flex items-center justify-center min-h-screen bg-background overflow-hidden">
+            <div className="absolute inset-0 z-0 opacity-10">
+                <div className="absolute top-[10%] left-[5%] text-[10rem] font-bold text-primary/30 filter blur-xl -rotate-12">UniVerse</div>
+                <div className="absolute top-[20%] right-[-10%] text-[12rem] font-bold text-primary/30 filter blur-2xl rotate-12">UniVerse</div>
+                <div className="absolute bottom-[5%] left-[-5%] text-[15rem] font-bold text-primary/30 filter blur-3xl rotate-6">UniVerse</div>
+                 <div className="absolute bottom-[25%] right-[10%] text-[8rem] font-bold text-primary/30 filter blur-xl -rotate-6">UniVerse</div>
+            </div>
+
+            <Card className="w-full max-w-sm z-10 bg-background/80 backdrop-blur-sm">
                 <CardHeader className="text-center">
                     <div className="flex justify-center items-center mb-4">
-                        <Logo className="h-12 w-12 text-primary" />
+                        <Logo className="h-16 w-16 text-primary" />
                     </div>
                     <CardTitle className="text-2xl font-bold font-headline">
                         Welcome to <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
