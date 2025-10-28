@@ -53,8 +53,7 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center justify-end group-data-[collapsible=icon]:justify-center">
-            
+        <div className="flex items-center">
             <Link href="/" className="font-bold font-headline text-lg flex items-center">
                 <span className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">
                     <span className="text-red-600">U</span>ni<span className="text-red-600">V</span>erse
