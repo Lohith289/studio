@@ -1,4 +1,5 @@
 
+
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { HomePageClient } from "./home-page-client";
 import {
@@ -10,6 +11,7 @@ import {
 import { AppSidebar } from '@/components/app-sidebar';
 import { Header } from '@/components/header';
 import { ChatbotFAB } from '@/components/chatbot-fab';
+import LoginPage from "./login/page";
 
 const announcements = [
     { id: 1, title: "Library hours extended for finals week", date: "2 days ago", category: "Academics" },
@@ -18,6 +20,11 @@ const announcements = [
 ]
 
 export default function Dashboard() {
+  // For now, we will just show the login page.
+  // In the future, we can add logic to show the dashboard if the user is logged in.
+  return <LoginPage />;
+
+  /*
   const images = {
     'dashboard-navigation': PlaceHolderImages.find(img => img.id === 'dashboard-navigation'),
     'dashboard-resources': PlaceHolderImages.find(img => img.id === 'dashboard-resources'),
@@ -40,4 +47,6 @@ export default function Dashboard() {
         </SidebarInset>
       </SidebarProvider>
   );
+  */
 }
+
