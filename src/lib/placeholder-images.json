@@ -20,15 +20,15 @@
     },
     {
       "id": "dashboard-navigation",
-      "description": "A vibrant 3D map illustration on a smartphone screen, showing navigation pins and routes.",
-      "imageUrl": "https://images.unsplash.com/photo-1616444855844-3a7a9d582310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHw0fHwzZCUyMG1hcCUyMG5hdmlnYXRpb258ZW58MHx8fHwxNzE4NzIwNDU3fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "map navigation"
-    },
-    {
-      "id": "dashboard-resources",
       "description": "A stylized map showing various locations and routes.",
       "imageUrl": "https://images.unsplash.com/photo-1519500099198-fd81846b8f03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYXBzfGVufDB8fHx8MTc2MTYxNDkyOHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "map illustration"
+    },
+    {
+      "id": "dashboard-resources",
+      "description": "A person using a futuristic interface to locate resources.",
+      "imageUrl": "https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHx8fDE3NjE2MTQ4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cyber security"
     },
     {
       "id": "dashboard-events",
@@ -39,7 +39,7 @@
     {
       "id": "dashboard-safety",
       "description": "A close-up of a blue emergency light on a brick wall on a college campus.",
-      "imageUrl": "https://images.unsplash.com/photo-1620298282480-2a7f51a70d24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHwyfHxjYW1wdXMlMjBzYWZldHl8ZW58MHx8fHwxNzE4NzIwNTg3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1620298282480-2a7f51a70d24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk2NTF8MHwxfHNlYXJjaHwyfHxjYW1wdXMlMjBzYWZldHl8ZW58MHx8fHwxNzE4NzIwNTg3fDA&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "campus safety"
     },
     {
