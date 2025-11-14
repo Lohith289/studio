@@ -62,7 +62,7 @@ export default function AiChatbotPage() {
 
     return (
         <SidebarProvider>
-            <Sidebar>
+            <Sidebar collapsible="none">
                 <AppSidebar />
             </Sidebar>
             <SidebarInset>
